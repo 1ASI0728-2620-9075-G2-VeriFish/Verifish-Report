@@ -2054,9 +2054,9 @@ Los pares Telemetry–Notification, Telemetry–Equipment y Payment–IAM se rel
 
 ## 4.3. Software Architecture
 ### 4.3.1. Arquitectura Empresarial
-Antes de descender a los niveles C4, se presenta la arquitectura empresarial de Verifish. Alinea la estrategia (misión, visión y objetivos), las capacidades, los procesos de negocio, las aplicaciones, los datos y la tecnología de la plataforma **YakuControl + YakuTrace**, e incluye la capa de confianza blockchain, la demanda del mercado y la oferta de valor.
+Antes de descender a los niveles C4, se presenta la arquitectura empresarial de Verifish. Alinea la estrategia (misión, visión y objetivos), las capacidades, los procesos de negocio, las aplicaciones, los datos y la tecnología de la plataforma **YakuControl + YakuTrace**, e incluye dos capas laterales transversales (la capa de confianza blockchain y una capa de inteligencia artificial propuesta, **YakuIA**), la demanda del mercado y la oferta de valor. Los elementos de la capa de IA se marcan con un asterisco (*) porque son propuestos: se derivan de la meta G2, el ICA, la analítica histórica y el Edge Computing, y no están descritos en capítulos anteriores.
 
-![Arquitectura Empresarial](./assets/arquitectura-empresarial/arquitectura-empresarial.jpg)
+![Arquitectura Empresarial](./assets/arquitectura-empresarial/arquitectura-empresarial-ia.png)
 
 ### 4.3.2. Software Architecture System Landscape Diagram
 Este nivel ofrece una visión macroscópica del ecosistema de la piscigranja y de su cadena comercial. Muestra la plataforma **YakuControl + YakuTrace** junto a los actores (administrador, piscicultor, comprador de supermercado y consumidor final) y a los sistemas externos con los que interactúa: pasarela de pagos (Stripe), notificaciones push (Firebase), correo, servicios meteorológicos y la red blockchain. Permite comprender los flujos de información del negocio existan o no integraciones directas a nivel de código.
