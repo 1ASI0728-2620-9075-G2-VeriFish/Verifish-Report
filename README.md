@@ -5579,6 +5579,30 @@ Los errores encontrados durante las sesiones de validación se puntúan tomando 
 - **Problema:** En los procesos de recepción de mercadería, reclamos y auditorías, los compradores necesitan adjuntar evidencia formal por correo electrónico o WhatsApp. Actualmente la página pública de YakuTrace solo permite visualizar el certificado en pantalla, obligando al usuario a tomar capturas manuales.
 - **Recomendación:** Agregar una barra de acciones en la parte superior e inferior de la página de verificación con los botones **"Descargar PDF"** y **"Compartir enlace"**.
 
+## 7.4. Video About-the-Product
+
+El video *About-the-Product* está dirigido a los visitantes del Landing Page interesados en conocer el modelo de negocio y el alcance de **YakuControl + YakuTrace**, así como a los administradores de piscigranjas, piscicultores y compradores que interactúan con la solución. La presentación mantiene un tono profesional, directo y accesible, consistente con la identidad de marca definida en la guía de estilos.
+
+A lo largo del recorrido se demuestran las funcionalidades principales implementadas en las aplicaciones de la plataforma:
+
+- **Aplicación Web (Administrador):** se presenta el panel principal (*Dashboard*) con el resumen de estanques activos y alertas no leídas; la gestión de estanques, registros de mantenimiento y vinculación de equipos IoT (sensores y actuadores); la administración de operadores mediante la generación de tokens de granja; el módulo de **Trazabilidad (YakuTrace)** para la creación de lotes y la visualización del certificado con código QR orientado a compradores; el módulo de suscripciones (plan *Free* para un estanque y plan *Premium* para hasta diez estanques); el centro de notificaciones ante anomalías de pH y temperatura; la configuración de parámetros por especie (trucha, paiche y tilapia); y los ajustes de conexión con el entorno Edge.
+- **Aplicación Móvil (Piscicultor / Operador):** se muestra la vista principal de monitoreo de estanques, la sección de alertas y notificaciones en funcionamiento, la consulta de sensores y actuadores asignados, y la gestión del perfil del operador vinculado a la granja del administrador.
+
+| Atributo | Detalle |
+| :--- | :--- |
+| **Nombre de archivo** | `upc-pre-202620-si728-9075-verifish-about-the-product.mp4` |
+| **Duración (Timing)** | `[00:00]` - `[04:11]` |
+| **Enlace en Microsoft Stream** | [Ver Video About-the-Product en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQAw5STEpOjkTKoAvHQ3k-ceAeMCpCSPewQDgJdKnIq2zE4?e=HSF1xE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Enlace del video de Youtube** | [Ver Video About-the-Product en Youtube](https://youtu.be/p4pZa0GymUg) |
+| **Incrustado en Landing Page** | [Ver sección en el Landing Page](https://verifish-landing.vercel.app) |
+
+<div style="text-align: center; margin-top: 1rem; margin-bottom: 1rem;">
+
+![Video About-the-Product - YakuControl + YakuTrace](https://i.imgur.com/CLD9fIz.png)
+
+*Captura representativa del Video About-the-Product.*
+
+</div>
 
 # Conclusiones
 
