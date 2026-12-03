@@ -5220,15 +5220,13 @@ En el Sprint 2 la suite del backend creció con pruebas de integración (MockMvc
 
 **Acceptance Tests (BDD).** En este Sprint no se agregaron archivos `.feature` para Traceability: los criterios de aceptación de US20, US23, US24, US26 y US27 se cubren con las pruebas de integración de la tabla anterior. Los archivos `traceability/batch-certificate.feature` y `traceability/public-verification.feature` quedan como mejora para la siguiente versión del producto.
 
-**Evidencia de ejecución.** Resultado de la ejecución de la suite en el backend, en el contrato, en el Edge y en la app:
+**Evidencia de ejecución.** Resultado de la ejecución de la suite en el backend y en la app:
 
-![Resultado de las pruebas del backend (mvnw test)](./assets/sprint2/tests-backend.png)
+![Resultado de las pruebas del backend (mvnw test)](./assets/sprint1/tests-backend.jpeg)
 
-![Resultado de las pruebas del contrato TraceabilityRegistry (npm test)](./assets/sprint2/tests-contract.png)
+![Resultado de las pruebas BDD (Cucumber)](./assets/sprint1/tests-bdd2.jpeg)
 
-![Resultado de las pruebas del Edge (pytest)](./assets/sprint2/tests-edge.png)
-
-![Resultado de las pruebas de la app (flutter test)](./assets/sprint2/tests-fronted.png)
+![Resultado de las pruebas de la app (flutter test)](./assets/images/sprint1/tests-fronted.png)
 
 **Repositorios de pruebas:** https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend (carpetas `src/test` y `contracts/test`), https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge (carpeta `tests`) y https://github.com/1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted (carpeta `test`).
 
@@ -5236,37 +5234,63 @@ En el Sprint 2 la suite del backend creció con pruebas de integración (MockMvc
 
 Las siguientes capturas muestran la ejecución del flujo de YakuTrace y del trabajo adicional del Sprint, por historia de usuario.
 
-**US20 — Registro de lote.** El administrador registra un lote en un estanque con su fecha de siembra y cantidad inicial.
+**US24 — Emisión de certificado con QR.** El certificado del lote cosechado se emite con su código QR, el enlace a la página pública y el estado *Registrado en blockchain*.
 
-![Web App: Registro de un lote](./assets/sprint2/exec-web-batch.png)
+![Web App: Certificado emitido con código QR](./assets/sprint2/APPWEB/exec-web-certificate.png)
 
-**US23 — Registro de cosecha.** El administrador registra la cosecha con biomasa, mortalidad acumulada y temperatura del agua.
+**US26 y TS06 — Verificación pública.** El comprador abre el QR sin iniciar sesión y obtiene el estado `VERIFIED` (*Registro verificable e inalterado*), junto con los datos del lote, la calidad del agua durante el ciclo y la prueba en blockchain.
 
-![Web App: Registro de la cosecha](./assets/sprint2/exec-web-harvest.png)
+![Página pública de verificación del lote](./assets/sprint2/APPWEB/exec-public-verify.png)
 
-**US24 — Emisión de certificado con QR.** El certificado del lote cosechado se emite con su código QR y su huella SHA-256.
+**US13 — Umbrales por granja.** El administrador edita los umbrales de temperatura, turbidez y pH de cada especie, y el ICA mínimo aceptable de la granja.
 
-![Web App: Certificado emitido con código QR](./assets/sprint2/exec-web-certificate.png)
+![Web App: Umbrales por especie e ICA mínimo](./assets/sprint2/APPWEB/exec-web-thresholds.png)
 
-**TS05, TS07 y US27 — Anclaje en blockchain.** La huella del certificado queda registrada en el contrato `TraceabilityRegistry` de Polygon Amoy.
+**T22 — Detalle del estanque en la Web App.** El detalle muestra la telemetría en tiempo real con sus rangos, la próxima revisión estimada a partir del pronóstico del Edge, el registro de mantenimientos, el operador y los equipos asignados.
 
-![Polygon Amoy: Transacción del anclaje](./assets/sprint2/exec-amoy-anchor.png)
+![Web App: Detalle del estanque con próxima revisión y mantenimientos](./assets/sprint2/APPWEB/exec-web-pond-detail.png)
 
-**US26 y TS06 — Verificación pública.** El comprador abre el QR sin iniciar sesión y obtiene el estado `VERIFIED`.
+**US08 — Equipos de la granja.** El administrador gestiona los sensores y actuadores de la granja (por ejemplo, las bombas y los sensores de temperatura, turbidez y pH) y su disponibilidad.
 
-![Página pública de verificación del lote](./assets/sprint2/exec-public-verify.png)
+![Web App: Sensores y actuadores de la granja](./assets/sprint2/APPWEB/exec-web-equipment.png)
 
-**US13 — Umbrales por granja.** El administrador edita los umbrales de la granja y consulta el estado de conexión del Edge.
+**Trabajo adicional — App del operario (T28).** Las siguientes capturas recorren la app móvil del operario en el orden en que la usa en campo, desde el acceso hasta su perfil.
 
-![Web App: Umbrales y conexión del Edge](./assets/sprint2/exec-web-thresholds.png)
+**US05 y TS02 — Inicio de sesión del operario.** El operario entra con su usuario y contraseña bajo el rol *Operador (App Móvil)*.
 
-**Trabajo adicional — Pronóstico de pH.** El panel del dispositivo virtual simula una deriva de pH y el Edge envía el pronóstico al backend.
+![App móvil: Inicio de sesión del operario](./assets/sprint2/exec-mobile-login.jpeg)
 
-![Edge: Panel del dispositivo virtual y pronóstico de pH](./assets/sprint2/exec-edge-forecast.png)
+**US05 y T19 — Registro con token de granja.** El operario crea su cuenta con el rol asignado y el token que le entrega el administrador, de modo que queda vinculado a una sola granja.
 
-**Trabajo adicional — App del operario.** Monitoreo de los estanques asignados y alertas en la app móvil.
+![App móvil: Registro con token de granja](./assets/sprint2/exec-mobile-register.jpeg)
 
-![App móvil: Monitoreo del operario](./assets/sprint2/exec-mobile-operator.png)
+**US06 y US10 — Estanques asignados.** La pantalla de inicio muestra solo los estanques asignados al operario, con pH, temperatura, turbidez e ICA, y marca en rojo los valores fuera de rango.
+
+![App móvil: Estanques asignados al operario](./assets/sprint2/exec-mobile-home.jpeg)
+
+**US06 y US13 — Detalle del estanque.** Cada sensor muestra su última lectura, el rango permitido según los umbrales de la granja y su estado (*Alerta* o *Estable*).
+
+![App móvil: Detalle del estanque con lecturas y rangos](./assets/sprint2/exec-mobile-pond-detail.jpeg)
+
+**T22 — Mantenimiento y equipos del estanque.** Desde el detalle el operario registra un mantenimiento (por ejemplo, un cambio de agua) y consulta los sensores y actuadores vinculados al estanque.
+
+![App móvil: Historial de mantenimientos y equipos del estanque](./assets/sprint2/exec-mobile-maintenance.jpeg)
+
+**T18 — Historial de lecturas por período.** El historial filtra las lecturas por hoy, 7 días, 15 días o un rango personalizado, y dibuja los límites mínimo y máximo de cada parámetro.
+
+![App móvil: Historial de lecturas con filtro de tiempo](./assets/sprint2/exec-mobile-history.jpeg)
+
+**US07, TS03 y T22 — Alertas y aviso preventivo de pH.** La bandeja separa la alerta crítica por límite superado del aviso preventivo que genera el pronóstico de pH del Edge, y ambas llevan al estanque afectado.
+
+![App móvil: Alerta crítica y aviso preventivo de pH](./assets/sprint2/exec-mobile-alerts.jpeg)
+
+**US08 y T20 — Envío de órdenes a los actuadores.** El operario envía órdenes a las bombas del estanque y revisa el estado de las órdenes recientes en la cola de comandos del Edge.
+
+![App móvil: Actuadores y órdenes recientes](./assets/sprint2/exec-mobile-equipment.jpeg)
+
+**T28 — Perfil del operario.** El perfil muestra el rol, el correo, las alertas recibidas y las opciones para cambiar la contraseña y cerrar sesión.
+
+![App móvil: Perfil del operario](./assets/sprint2/exec-mobile-profile.jpeg)
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
 
@@ -5285,17 +5309,17 @@ Los endpoints nuevos del Sprint 2 se documentan en el mismo Swagger UI del backe
 | Pond Maintenance | Registrar y listar mantenimientos | POST / GET | `/api/v1/ponds/{pondId}/maintenance` | Tipo de mantenimiento; JWT de administrador u operario | Mantenimiento registrado | Trabajo adicional |
 | Payment | Crear la intención de pago y recibir el webhook | POST | `/api/v1/payments/intent`, `/api/v1/subscriptions/{userId}/checkout`, `/api/v1/webhooks/stripe` | Plan; JWT; firma del webhook | Sesión de pago de Stripe; suscripción actualizada | US14 |
 
-*Traceability — Documentación de lotes y certificados.*
+*Traceability — Endpoints de lotes, cosecha y emisión del certificado (grupos Traceability batches y Traceability certificates).*
 
-![Swagger UI: endpoints de Batch y Certificate](./assets/sprint2/swagger-traceability.png)
+![Swagger UI: endpoints de Traceability batches](./assets/sprint2/SWAGGER/swagger-traceability.png)
 
-*Public Verification — Ejemplo de request y response de la verificación.*
+*Public Verification, Pond orders and forecasts y Edge status — Verificación pública, pronóstico y órdenes de un estanque, y última conexión del Edge.*
 
-![Swagger UI: verificación pública con respuesta HTTP 200](./assets/sprint2/swagger-public-verify.png)
+![Swagger UI: Public verification, Pond orders and forecasts y Edge status](./assets/sprint2/SWAGGER/swagger-public-verify.png)
 
-*Edge y Maintenance — Documentación del contrato Edge ↔ Backend y del mantenimiento.*
+*Edge — Endpoints firmados del contrato Edge ↔ Backend: configuración, comandos, confirmación y pronósticos.*
 
-![Swagger UI: endpoints de Edge y Maintenance](./assets/sprint2/swagger-edge.png)
+![Swagger UI: endpoints del Edge](./assets/sprint2/SWAGGER/swagger-edge.png)
 
 **URL de la documentación desplegada:** https://yaku-backend-hjbmb2btfzece4c0.brazilsouth-01.azurewebsites.net/swagger-ui.html
 
@@ -5305,32 +5329,27 @@ El backend se volvió a desplegar en Azure App Service con el workflow de GitHub
 
 | Paso | Producto | Plataforma | Qué se hizo | Evidencia |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Backend | GitHub Actions / Azure | Despliegue del backend con Traceability | ![Paso 1](./assets/sprint2/deploy-azure-workflow.png) |
-| 2 | Smart contract | Polygon Amoy | Publicación de `TraceabilityRegistry` y dirección del contrato | ![Paso 2](./assets/sprint2/deploy-amoy-contract.png) |
-| 3 | Backend | Azure | Variables `TRACE_*` configuradas (sin mostrar valores secretos) | ![Paso 3](./assets/sprint2/deploy-azure-trace-settings.png) |
-| 4 | Web App | Firebase Hosting | Despliegue con lotes, certificados y página de verificación | ![Paso 4](./assets/sprint2/deploy-firebase-hosting.png) |
-| 5 | Edge API | Railway | Despliegue del contrato v1 y del pronóstico de pH | ![Paso 5](./assets/sprint2/deploy-edge-railway.png) |
-| 6 | App móvil | Firebase App Distribution | Versión de la app del operario | ![Paso 6](./assets/sprint2/deploy-firebase-release.png) |
+| 1 | Backend | GitHub Actions / Azure | Workflow *Build and deploy JAR app to Azure Web App* ejecutado con éxito tras el merge del PR #11 en `develop` | ![Paso 1](./assets/sprint2/DEPLOY/deploy-azure-workflow.jpeg) |
+| 2 | Backend | Azure App Service | App Service `yaku-backend` en ejecución en Brazil South | ![Paso 2](./assets/sprint2/DEPLOY/deploy-azure-appservice.jpeg) |
+| 3 | Backend | Azure | Variables de entorno del App Service configuradas (sin mostrar valores secretos) | ![Paso 3](./assets/images/sprint1/deploy-azure-3-settings.png) |
+| 4 | Web App | Firebase Hosting | Despliegue con lotes, certificados y página de verificación | ![Paso 4](./assets/images/sprint1/deploy-firebase-hosting.png) |
+| 5 | App móvil | Firebase App Distribution | Versión de la app del operario | ![Paso 5](./assets/images/sprint1/deploy-firebase-release.png) |
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint
 
 En el Sprint 2 cada funcionalidad se desarrolló en una rama `feature/<tema>` y se integró en `develop` con un Pull Request: 9 en el backend (PR #3 a #11, con el release a `main` en el PR #12), 10 en el Fronted (PR #3 a #12) y 5 en el Edge (PR #8 a #12). Victor Cruz trabajó en el backend (Traceability, contrato Edge ↔ Backend, seguridad por granja, mantenimiento y alertas) y en la Web App; Rúbens Bendezu en el Edge (stack Docker, dispositivo virtual, sincronización y pronóstico de pH); Sebastian Escobar en la app del operario; Ronald Peralta en la actualización de la arquitectura empresarial (nueva capa de IA) y de los diagramas C4, y en la documentación del Sprint 2 en el informe; y Luciana Choquehuanca en las evidencias de ejecución, pruebas y despliegue.
 
-![Insights Sprint 2 - Backend](./assets/sprint2/insights-backend.png)
+![Insights - Backend](https://i.imgur.com/mKi1jyy.png)
 
-*Contributors del repositorio Verifish-Backend durante el Sprint 2.*
+*Contributors del repositorio Verifish-Backend.*
 
-![Insights Sprint 2 - Web App y app móvil](./assets/sprint2/insights-fronted.png)
+![Insights - Web App y app móvil](https://i.imgur.com/QkOSGAH.png)
 
-*Contributors del repositorio VeriFish-Fronted durante el Sprint 2.*
+*Contributors del repositorio VeriFish-Fronted.*
 
-![Insights Sprint 2 - Edge API](./assets/sprint2/insights-edge.png)
+![Insights - Edge API](https://i.imgur.com/tTtzApn.png)
 
-*Contributors del repositorio Verifish-Edge durante el Sprint 2.*
-
-![Insights Sprint 2 - Informe](./assets/sprint2/insights-report.png)
-
-*Contributors del repositorio del informe durante el Sprint 2.*
+*Contributors del repositorio Verifish-Edge.*
 
 
 <div style="page-break-after: always;"></div>
