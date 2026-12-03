@@ -1499,8 +1499,6 @@ El Product Backlog se ordena por **valor para el negocio**. El criterio aplicado
 
 # Capítulo IV: Strategic-Level Software Design
 ## 4.1. Strategic-Level Attribute-Driven Design
-### 4.1.1. Design Purpose
-
 
 El presente diseño arquitectónico corresponde a **YakuControl + YakuTrace**, producto de la startup **Verifish**. Es un sistema *greenfield* en su capa de trazabilidad y evolutivo en su capa de monitoreo, cuyo propósito es definir la arquitectura que soportará el MVP descrito en el Product Backlog: la ingesta y validación de telemetría IoT (pH, temperatura y turbidez), la emisión de alertas críticas y el control remoto de actuadores, la gestión de la suscripción SaaS y, como novedad de este ciclo, la **emisión de certificados de trazabilidad verificables mediante blockchain**.
 
@@ -1513,6 +1511,145 @@ El diseño responde a las necesidades de los tres segmentos objetivo: el **pisci
 - **Escalabilidad y modificabilidad:** crecimiento de granjas y posibilidad de cambiar proveedores (pasarela de pagos, red blockchain) sin afectar el dominio.
 
 El alcance abarca el hardware Edge, un **backend en monolito modular** organizado en seis Bounded Contexts, las aplicaciones cliente (Web en Angular, móvil en Flutter y Landing Page), un smart contract de registro de huellas y las integraciones con Stripe, Firebase Cloud Messaging, correo, servicios meteorológicos y un proveedor RPC de blockchain. Esta es la base sobre la que se sustentan el diseño táctico y los sprints de implementación.
+
+### 4.1.1. Design Purpose
+
+El presente diseño arquitectónico corresponde a **YakuControl + YakuTrace**, solución tecnológica desarrollada por la startup **Verifish** para mejorar el monitoreo de las condiciones del agua y la trazabilidad de la producción acuícola. La propuesta integra dispositivos IoT, procesamiento en el borde, aplicaciones web y móvil, servicios backend y mecanismos de verificación mediante blockchain.
+
+El propósito del diseño es establecer una arquitectura que permita recopilar y procesar las mediciones de los estanques, detectar condiciones críticas, generar alertas oportunas y facilitar el control de actuadores. Asimismo, mediante YakuTrace, se busca proporcionar certificados de trazabilidad verificables que permitan consultar el origen y las condiciones registradas durante el ciclo productivo de los lotes.
+
+La arquitectura responde a las necesidades de tres segmentos objetivo:
+
+- **Piscicultores:** requieren consultar las condiciones de sus estanques, recibir alertas y actuar oportunamente ante situaciones que puedan afectar la producción.
+- **Administradores de piscigranja:** necesitan supervisar las operaciones, consultar información histórica, administrar recursos y respaldar la trazabilidad de sus lotes.
+- **Compradores de supermercado:** requieren verificar el origen y la información de trazabilidad de los productos mediante un código QR, sin necesidad de disponer de una cuenta en la plataforma.
+
+Para atender estas necesidades se utiliza el enfoque **Attribute-Driven Design (ADD)**, mediante el cual las decisiones arquitectónicas se fundamentan en atributos de calidad como disponibilidad, rendimiento, integridad, seguridad, escalabilidad y modificabilidad.
+
+En cuanto a la disponibilidad, se prioriza la operación local de los dispositivos IoT ante interrupciones de conectividad. Respecto al rendimiento, se busca que las alertas críticas sean comunicadas oportunamente y que las consultas de verificación proporcionen resultados en tiempos reducidos. La integridad se aborda mediante mecanismos criptográficos que permiten detectar modificaciones en los certificados, mientras que la seguridad contempla controles de autenticación, autorización y aislamiento de información entre piscigranjas.
+
+La solución considera un **backend organizado como monolito modular**, estructurado mediante seis Bounded Contexts: Identity and Access Management (IAM), Equipment, Telemetry, Notification, Payment y Traceability. Esta organización permite separar las responsabilidades del dominio y facilitar el mantenimiento de los componentes.
+
+Asimismo, la arquitectura contempla una aplicación web administrativa, una aplicación móvil para piscicultores, una Landing Page, un Edge API para el procesamiento de lecturas y servicios externos como Firebase Cloud Messaging, Stripe y un proveedor RPC de blockchain.
+
+**Papel de las tecnologías emergentes en la propuesta de solución**
+
+La incorporación de tecnologías emergentes responde a las características del entorno acuícola y a la necesidad de reducir la dependencia de procesos manuales, mantener la continuidad operativa y proporcionar información verificable sobre la producción.
+
+Las principales tecnologías consideradas son Internet de las Cosas (IoT), Edge Computing y blockchain. Cada una cumple una función específica dentro de la solución.
+
+| Tecnología emergente | Aplicación en la solución | Justificación |
+| :--- | :--- | :--- |
+| Internet de las Cosas (IoT) | Recopilación de mediciones de pH, temperatura y turbidez mediante sensores instalados en los estanques. | Permite obtener información periódica sobre las condiciones del agua y reducir la dependencia de mediciones manuales. |
+| Edge Computing | Procesamiento local de lecturas, evaluación de condiciones críticas y ejecución de acciones sobre actuadores. | Favorece la continuidad operativa cuando existen interrupciones de conectividad con los servicios centrales. |
+| Blockchain | Registro de huellas digitales de certificados de trazabilidad mediante un smart contract. | Permite contrastar la integridad de los certificados y detectar modificaciones posteriores en los registros. |
+
+**Internet de las Cosas (IoT).** Los sensores instalados en los estanques proporcionan las mediciones utilizadas por YakuControl para supervisar las condiciones del agua. Esta información permite identificar variaciones en los parámetros monitoreados y generar registros históricos para apoyar las decisiones operativas.
+
+**Edge Computing.** La incorporación de procesamiento en el borde responde a las dificultades de conectividad que pueden presentarse en zonas rurales. La arquitectura contempla que las condiciones críticas sean evaluadas localmente y que los actuadores puedan responder sin depender exclusivamente del backend. Además, el Edge API participa en el procesamiento y firma de lecturas antes de su transmisión a los servicios centrales.
+
+**Blockchain.** YakuTrace utiliza esta tecnología como mecanismo de verificación de integridad de los certificados asociados con los lotes de producción. El sistema contempla calcular una huella digital del contenido y registrarla mediante un smart contract compatible con EVM. La información completa permanece en la base de datos, mientras que blockchain conserva la huella necesaria para comprobar posibles modificaciones.
+
+Estas tecnologías se complementan dentro de la arquitectura. IoT proporciona información sobre el entorno físico, Edge Computing contribuye a mantener la operación ante problemas de conectividad y blockchain permite verificar la integridad de la información utilizada en la trazabilidad de los lotes.
+
+**Propuesta de automatización de procesos mediante n8n**
+
+Como oportunidad de mejora futura, se propone incorporar **n8n**, una plataforma de automatización de flujos de trabajo, para optimizar el seguimiento de las alertas críticas generadas por YakuControl.
+
+La automatización se aplicaría al proceso de **seguimiento y escalamiento de alertas críticas no atendidas**. Este proceso fue seleccionado porque, aunque el sistema contempla la detección de anomalías y el envío de notificaciones, recibir una alerta no garantiza que el piscicultor realice una acción correctiva o registre su atención.
+
+En este escenario, n8n permitiría coordinar actividades posteriores a la notificación inicial, verificando si una alerta continúa pendiente y comunicando dicha situación al administrador de la piscigranja.
+
+El objetivo de esta integración no es reemplazar los mecanismos existentes de monitoreo ni trasladar las reglas de negocio a n8n, sino complementar el funcionamiento de los contextos Telemetry y Notification mediante un proceso de seguimiento automatizado.
+
+**Funcionamiento del proceso propuesto**
+
+El flujo comenzaría cuando YakuControl registre una alerta crítica confirmada. A partir de ese evento, se iniciaría una secuencia de seguimiento que permitiría comprobar si la situación fue atendida dentro de un intervalo configurable.
+
+| Etapa | Actividad propuesta | Componente involucrado |
+| :--- | :--- | :--- |
+| 1. Detección | El sistema procesa una lectura y confirma una condición crítica fuera de los umbrales establecidos. | Telemetry |
+| 2. Generación de alerta | Se registra la alerta y se gestiona la notificación inicial al piscicultor. | Notification |
+| 3. Inicio del flujo | El backend comunica a n8n el identificador de la alerta mediante una solicitud HTTP autenticada. | Backend / n8n |
+| 4. Espera | n8n mantiene un intervalo configurable antes de consultar el estado de atención. | n8n |
+| 5. Verificación | Se consulta al backend si la alerta fue atendida o continúa pendiente. | n8n / Backend |
+| 6. Evaluación | El flujo determina si corresponde finalizar el seguimiento o solicitar un escalamiento. | n8n |
+| 7. Escalamiento | Si la alerta permanece pendiente, se solicita una notificación adicional al administrador de la piscigranja. | n8n / Notification |
+| 8. Registro | El backend conserva la información del seguimiento y verifica que no se generen notificaciones duplicadas. | Backend |
+
+La secuencia propuesta se representa de la siguiente manera:
+
+**Alerta crítica confirmada → Registro de alerta → Notificación inicial → Inicio del flujo n8n → Espera configurable → Consulta del estado → Evaluación → Escalamiento o finalización.**
+
+El proceso contempla tres escenarios principales:
+
+- **Alerta atendida:** cuando el backend confirma que la alerta ya fue atendida, n8n finaliza el flujo sin solicitar una comunicación adicional.
+- **Alerta pendiente:** cuando la alerta continúa sin atención, n8n solicita al backend el escalamiento correspondiente para informar al administrador.
+- **Error de comunicación:** si el backend no responde, el flujo podría efectuar reintentos controlados sin afectar las funcionalidades críticas del sistema.
+
+**Integración de n8n con la arquitectura existente**
+
+La integración propuesta se realizaría mediante mecanismos de comunicación HTTP, manteniendo al backend como responsable de las reglas de negocio, la autorización de solicitudes y el aislamiento de información entre piscigranjas.
+
+n8n actuaría únicamente como un orquestador externo del flujo de seguimiento, sin acceder directamente a las tablas internas de los Bounded Contexts.
+
+Para ello, se considera utilizar un Webhook autenticado que permita iniciar la automatización y nodos HTTP Request para consultar el estado actualizado de las alertas mediante operaciones específicas del backend.
+
+| Componente | Responsabilidad en la integración |
+| :--- | :--- |
+| Telemetry | Procesar las lecturas y confirmar las anomalías detectadas. |
+| Notification | Gestionar el registro y las notificaciones de las alertas. |
+| Backend RESTful | Exponer operaciones autenticadas para consultar y escalar alertas. |
+| n8n | Coordinar la espera, consulta, evaluación y escalamiento de las alertas pendientes. |
+| Firebase Cloud Messaging | Gestionar el envío de notificaciones push a los dispositivos móviles. |
+| IAM | Mantener los controles de autenticación, autorización y aislamiento por piscigranja. |
+
+Esta propuesta no requiere modificar la organización del backend como monolito modular ni incorporar un nuevo Bounded Context. Las responsabilidades del dominio se mantienen en los componentes existentes y n8n se limita a coordinar actividades complementarias.
+
+Además, la automatización no intervendría en la activación local de los actuadores ni en los mecanismos de respuesta inmediata del Edge. Por consiguiente, una eventual indisponibilidad de n8n no debería afectar las funciones esenciales de monitoreo y control.
+
+**Beneficios esperados de la automatización**
+
+La utilización de n8n permitiría incorporar un mecanismo de seguimiento orientado a mejorar la gestión operativa de las alertas críticas.
+
+| Beneficio | Contribución esperada |
+| :--- | :--- |
+| Seguimiento automatizado | Identificar alertas que permanecen pendientes después de un intervalo configurable. |
+| Gestión oportuna | Solicitar una comunicación adicional cuando se detecte una alerta sin atención. |
+| Trazabilidad operativa | Facilitar el registro de las acciones de seguimiento y escalamiento. |
+| Reducción de tareas manuales | Disminuir la necesidad de revisar constantemente las alertas pendientes. |
+| Modificabilidad | Permitir ajustar los intervalos y las condiciones del seguimiento sin trasladar toda la coordinación al backend. |
+| Continuidad operativa | Mantener las funciones críticas de los dispositivos y del Edge independientes de la automatización. |
+
+No obstante, la incorporación de una herramienta externa requiere considerar riesgos relacionados con la disponibilidad del servicio, los errores de integración, las notificaciones duplicadas y la protección de la información operativa.
+
+Para mitigar estos riesgos se propone utilizar autenticación en las solicitudes, identificadores únicos por evento, validación del estado vigente de las alertas y mecanismos controlados de reintento.
+
+**Indicadores para evaluar la mejora propuesta**
+
+La efectividad de la automatización podría evaluarse mediante los siguientes indicadores:
+
+| Indicador | Método de evaluación |
+| :--- | :--- |
+| Porcentaje de alertas pendientes identificadas | Relación entre las alertas pendientes detectadas y el total de alertas que cumplen las condiciones de escalamiento. |
+| Tiempo de escalamiento | Tiempo transcurrido desde que se cumple el intervalo establecido hasta que se solicita la notificación administrativa. |
+| Porcentaje de ejecuciones completadas | Relación entre los flujos finalizados correctamente y el total de ejecuciones iniciadas. |
+| Cantidad de notificaciones duplicadas | Número de solicitudes repetidas de escalamiento para una misma alerta. |
+| Fallos de integración | Número de solicitudes que terminan con errores de comunicación o autenticación. |
+
+Estos indicadores permitirían determinar si la automatización contribuye a mejorar el seguimiento de alertas sin comprometer el funcionamiento de los componentes principales.
+
+**Alcance y consideraciones de implementación**
+
+La integración de n8n se plantea como una **mejora arquitectónica futura** y no como una funcionalidad implementada dentro del alcance actual de YakuControl + YakuTrace.
+
+Su incorporación requeriría definir los intervalos de seguimiento, los contratos de comunicación con el backend, los mecanismos de autenticación y los criterios de validación correspondientes.
+
+La propuesta se limita a automatizar actividades complementarias de seguimiento administrativo y no sustituye la detección de anomalías, la notificación inmediata ni el control local de actuadores.
+
+De esta manera, se identifica un proceso concreto en el que n8n podría aportar valor a VeriFish, manteniendo la coherencia con la arquitectura definida mediante ADD y Domain-Driven Design (DDD).
+
+En conjunto, la propuesta arquitectónica demuestra cómo las tecnologías emergentes IoT, Edge Computing y blockchain permiten atender necesidades operativas y de trazabilidad en el sector acuícola, mientras que la incorporación futura de n8n ofrece una alternativa para mejorar la coordinación y el seguimiento de eventos críticos sin incrementar la dependencia de los procesos esenciales del sistema.
 
 ### 4.1.2. Attribute-Driven Design Inputs
 #### 4.1.2.1. Primary Functionality (Primary User Stories)
