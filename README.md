@@ -2054,43 +2054,56 @@ Los pares Telemetry–Notification, Telemetry–Equipment y Payment–IAM se rel
 
 ## 4.3. Software Architecture
 ### 4.3.1. Arquitectura Empresarial
-Antes de descender a los niveles C4, se presenta la arquitectura empresarial de Verifish. Alinea la estrategia (misión, visión y objetivos), las capacidades, los procesos de negocio, las aplicaciones, los datos y la tecnología de la plataforma **YakuControl + YakuTrace**, e incluye la capa de confianza blockchain, la demanda del mercado y la oferta de valor.
+Antes de descender a los niveles C4, se presenta la arquitectura empresarial de Verifish. Alinea la estrategia (misión, visión y objetivos), las capacidades, los procesos de negocio, las aplicaciones, los datos y la tecnología de la plataforma **YakuControl + YakuTrace**, e incluye dos capas laterales transversales (la capa de confianza blockchain y una capa de inteligencia artificial propuesta, **YakuIA**), la demanda del mercado y la oferta de valor. Los elementos de la capa de IA se marcan con un asterisco (*) porque son propuestos: se derivan de la meta G2, el ICA, la analítica histórica y el Edge Computing, y no están descritos en capítulos anteriores.
 
-![Arquitectura Empresarial](./assets/arquitectura-empresarial/arquitectura-empresarial.jpg)
+![Arquitectura Empresarial](./assets/arquitectura-empresarial/arquitectura-empresarial-ia.png)
 
 ### 4.3.2. Software Architecture System Landscape Diagram
-Este nivel ofrece una visión macroscópica del ecosistema de la piscigranja y de su cadena comercial. Muestra la plataforma **YakuControl + YakuTrace** junto a los actores (administrador, piscicultor, comprador de supermercado y consumidor final) y a los sistemas externos con los que interactúa: pasarela de pagos (Stripe), notificaciones push (Firebase), correo, servicios meteorológicos y la red blockchain. Permite comprender los flujos de información del negocio existan o no integraciones directas a nivel de código.
+Este nivel ofrece una visión macroscópica del ecosistema de la piscigranja y de su cadena comercial. Agrupa a los actores según su relación con la plataforma **YakuControl + YakuTrace**:
 
-![Landscape Diagram](./assets/images/cap4/c0_system_landscape.png)
+- **Piscigranja cliente (usuarios internos):** el administrador y el piscicultor. Son los usuarios operativos de la plataforma y entran con cuenta.
+- **Cadena comercial (usuarios externos):** el comprador de supermercado y el consumidor final. No tienen cuenta ni operan la plataforma: solo consultan, en modo de solo lectura, el certificado de un lote escaneando su código QR.
+- **Proveedores de servicios:** Stripe, Firebase Cloud Messaging, el servicio de correo, la API meteorológica y la red blockchain con su proveedor RPC.
+
+La analítica predictiva **YakuIA**, incorporada como capa transversal en la arquitectura empresarial (4.3.1), forma parte del sistema que desarrolla Verifish y no es un sistema externo; se marca como propuesta (*).
+
+![Landscape Diagram](./assets/c4/landscape/c0-landscape.png)
 
 ### 4.3.3. Software Architecture Context Level Diagrams
-El diagrama de contexto define las fronteras del sistema: un único recuadro central (YakuControl + YakuTrace) rodeado por sus usuarios directos —el administrador, el piscicultor, el comprador de supermercado y el consumidor final— y por los sistemas con los que se integra: Stripe, Firebase Cloud Messaging, el servicio de correo, la API meteorológica y la red blockchain con su proveedor RPC.
+El diagrama de contexto define las fronteras del sistema: un único recuadro central (YakuControl + YakuTrace) rodeado por las personas que lo usan y por los sistemas con los que se integra. Los usuarios internos, el administrador y el piscicultor, gestionan y operan la granja con cuenta. Los usuarios externos, el comprador de supermercado y el consumidor final, solo verifican certificados por QR, sin cuenta y en modo de solo lectura. Los sistemas externos son Stripe, Firebase Cloud Messaging, el servicio de correo, la API meteorológica y la red blockchain con su proveedor RPC.
 
-![Context Diagram](./assets/images/cap4/c1_yakucontrol_context.png)
+YakuIA no aparece como un sistema externo porque la construye el propio equipo y forma parte de la plataforma; sus contenedores se detallan en el siguiente nivel. No se asumió un proveedor externo de IA.
+
+![Context Diagram](./assets/c4/contexto/c1-contexto.png)
 
 ### 4.3.4. Software Architecture Container Level Diagrams
 
-El diagrama de contenedores muestra los elementos de alto nivel de la solución y sus responsabilidades. La arquitectura del backend es un **monolito modular** (Spring Boot) con seis Bounded Contexts, desplegable como una sola unidad. Los contenedores son:
+El diagrama de contenedores muestra los elementos de alto nivel de la solución y sus responsabilidades. La arquitectura del backend es un **monolito modular** (Spring Boot) con seis Bounded Contexts, desplegable como una sola unidad. Los contenedores de YakuIA se marcan con un asterisco (*) porque son propuestos y aún no están implementados. Los contenedores son:
 
 | Contenedor | Tecnología | Responsabilidad |
 | :--- | :--- | :--- |
-| Landing Page | HTML5, CSS3, JavaScript | Presenta la propuesta de valor, planes y el acceso a la verificación de lotes. |
-| Web App | Angular, Angular Material | Panel del administrador y página pública de verificación de certificados. |
-| Mobile App | Flutter | App del piscicultor: lecturas, alertas y control de actuadores (offline-first). |
-| Backend | Java, Spring Boot | API RESTful con los contextos IAM, Equipment, Telemetry, Notification, Payment y Traceability; eventos de dominio en proceso. |
-| Base de datos | PostgreSQL + TimescaleDB (edición Apache 2) | Un esquema por Bounded Context y serie temporal para las lecturas. |
-| Edge API | Python, Flask, Mosquitto | Recibe telemetría por MQTT, calcula el ICA, filtra falsos positivos, firma y reenvía las lecturas, y ejecuta órdenes de actuadores. |
+| Landing Page | HTML5, CSS3, JavaScript | Presenta la propuesta de valor, los planes, la sección YakuTrace y el formulario de ventas. |
+| Web App | Flutter Web | Panel privado del administrador (con JWT) y ruta pública de verificación de certificados para los usuarios externos, sin cuenta. |
+| App móvil | Flutter (Dart) | App del piscicultor: lecturas, alertas y control de actuadores (offline-first). |
+| Backend | Java 17, Spring Boot | API REST con los contextos IAM, Equipment, Telemetry, Notification, Payment y Traceability; eventos de dominio en proceso. |
+| Base de datos | PostgreSQL + TimescaleDB (edición Apache 2) | Un esquema por Bounded Context, serie temporal de lecturas y predicciones de YakuIA. |
+| Edge API | Python, Flask | Calcula el ICA, filtra falsos positivos, firma y reenvía las lecturas al backend. |
+| Broker MQTT | Eclipse Mosquitto | Transporta las lecturas del dispositivo y las órdenes de actuadores que publica el backend. |
+| Cola de lecturas | Redis | Retiene las lecturas del Edge mientras no hay conexión con el backend. |
 | Dispositivo IoT | Arduino UNO (C++) | Sensores y actuadores; evalúa umbrales críticos localmente. |
 | Smart Contract | Solidity (EVM) | Registra y consulta huellas de hitos y certificados por lote. |
+| Servicio de inferencia YakuIA * | Python | Expone modelos de riesgo de mortalidad, rangos sugeridos y anomalías por lote a Telemetry y Notification. |
+| Pipeline de entrenamiento YakuIA * | Python (batch) | Reentrena los modelos con las lecturas y los resúmenes de calidad cerrados. |
+| Registro de modelos * | Almacén de objetos | Guarda las versiones de los modelos entrenados y sus métricas. |
 
-Los clientes se comunican con el backend por REST/JSON sobre HTTPS; el Edge API envía lecturas firmadas; el backend se comunica con el smart contract mediante JSON-RPC y con los servicios externos mediante sus APIs.
+Los clientes se comunican con el backend por REST/JSON sobre HTTPS. Los usuarios internos usan la Web App y la app móvil con JWT; los externos solo entran a la ruta pública de verificación. El Edge API envía lecturas firmadas, el backend publica las órdenes de actuadores en el broker MQTT, se comunica con el smart contract mediante JSON-RPC y con los servicios externos mediante sus APIs. YakuIA se separa del monolito porque usa otro stack (Python/ML) y escala de forma distinta; el backend le solicita predicciones por HTTPS.
 
-![Container Diagram](./assets/images/cap4/c2_yakucontrol_container.png)
+![Container Diagram](./assets/c4/contenedores/c2-contenedores.png)
 
 ### 4.3.5. Software Architecture Deployment Diagrams
-El diagrama de despliegue mapea la arquitectura lógica a la infraestructura. El **nodo IoT** se ubica en la granja con conectividad intermitente; el **Edge API** se ejecuta en un servicio PaaS (Railway); el **backend** y la **base de datos** se despliegan en Microsoft Azure (App Service y Azure Database for PostgreSQL); la **Landing Page** y la **Web App** se distribuyen como contenido estático con CDN; la **app móvil** se instala en el teléfono del piscicultor; y el **smart contract** se despliega en una red EVM de pruebas configurable.
+El diagrama de despliegue mapea la arquitectura lógica a la infraestructura. El **dispositivo IoT** se ubica en la granja con conectividad intermitente; el **Edge API**, el **broker MQTT** y la **cola Redis** se ejecutan en Railway; el **backend** y la **base de datos** se despliegan en Microsoft Azure, región Brazil South (App Service y Azure Database for PostgreSQL); la **Landing Page** se publica en Vercel y la **Web App** en Firebase Hosting; la **app móvil** se distribuye con Firebase App Distribution al teléfono del piscicultor; y el **smart contract** se despliega en una red EVM de pruebas configurable. Los contenedores propuestos de **YakuIA** (*) se ubicarían en Azure, junto al backend.
 
-![Deployment Diagram](./assets/images/cap4/c4_deployment.png)
+![Deployment Diagram](./assets/c4/despliegue/c4-despliegue.png)
 
 <div style="page-break-after: always;"></div>
 
@@ -4173,7 +4186,7 @@ El despliegue sigue lo definido en el diagrama de la sección 4.3.5. Cada produc
 | Landing Page | Vercel | Versión inicial en producción. El formulario comercial, YakuTrace y los términos se verificaron en la rama del PR #1. | [Landing pública](https://verifish-landing.vercel.app) · [PR de la actualización](https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Landing/pull/1) |
 | App móvil (Android) | Firebase App Distribution | 1) `flutter build apk --release --dart-define=API_BASE_URL=<URL del backend>/api`. 2) Subir el APK como versión `v0.1.0`. 3) Invitar a los testers por correo. |  |
 
-![Deployment Diagram](./assets/images/cap4/c4_deployment.png)
+![Deployment Diagram](./assets/c4/despliegue/c4-despliegue.png)
 
 <div style="page-break-after: always;"></div>
 

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-1a43PVBG2DG56scqMWZtXvU0P+VSYenG+3KcNQNG5pE='; base-uri 'none'; form-action 'none'">
+<meta name="generator" content="arquichef">
+<title>Arquitectura empresarial · Verifish · YakuControl + YakuTrace</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #111; }
+body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
+#fit { transform-origin: 0 0; }
+.sheet { padding: 10px; display: grid; gap: 10px; }
+.sheet > * { min-width: 0; }
+.ic { position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; background-repeat: no-repeat; background-size: contain; opacity: .85; pointer-events: none; }
+/* ArquiChef · enterprise map theme.
+   Layout and proportions are a 1:1 copy of the hand-made Verifish sheet
+   (horizontal title bars, coloured layer backgrounds with coloured boxes,
+   ArchiMate corner glyphs on every container and element, solid demand/value
+   columns, continuous lateral layers). Colours follow the ArchiMate-style
+   palette below. Each section defines: band (--bg), container box (--in),
+   nested box (--in2), element (--el) and border (--line). */
+
+:root { --line: #8a8a6a; }
+.s-actors       { --bg: #FEF9C3; --in: #FFFDE8; --in2: #FFFDE8; --el: #FFFEF3; --line: #C9A227; }
+.s-strategy     { --bg: #DBD8F0; --in: #D2CEEC; --in2: #D2CEEC; --el: #C7C2E8; --line: #8E87B8; }
+.s-capabilities { --bg: #F9F5EB; --in: #F3E8D2; --in2: #F3E8D2; --el: #F3E8D2; --line: #B9A57E; }
+.s-demand       { --bg: #A9D3FF; --line: #6F94BC; }
+.s-value        { --bg: #CCFFCC; --line: #78B478; }
+.s-business     { --bg: #FDE6C4; --in: #FAD6A5; --in2: #FCE3C1; --el: #FDEBD2; --line: #B8925A; }
+.s-application  { --bg: #DCE6F7; --in: #D0DCF3; --in2: #D0DCF3; --el: #C5D6F0; --line: #7F93B8; }
+.s-data         { --bg: #D8F3F6; --in: #E6F8FA; --in2: #E6F8FA; --el: #E6F8FA; --line: #6FAAB2; }
+.s-technology   { --bg: #DCFCE7; --in: #C6F6D5; --in2: #C6F6D5; --el: #C6F6D5; --line: #6FAE84; }
+.s-technology .box .el { --el: #E8FBEE; }
+.s-lateral-1    { --bg: #FFE0D1; --in: #FFC9AE; --in2: #FFC9AE; --el: #FFF1EA; --line: #C9825F; }
+.s-lateral-2    { --bg: #F9D9EC; --in: #F3C3DF; --in2: #F3C3DF; --el: #FDEEF6; --line: #B97FA2; }
+
+/* containers */
+.band, .box { position: relative; border: 1px solid var(--line); border-radius: 6px; }
+.band { background: var(--bg); padding: 8px 12px 12px; }
+.box { background: var(--in); padding: 8px 10px 10px; }
+.box .box { background: var(--in2); }
+.band > h2, .box > h3 { margin: 0 0 8px; padding: 0 20px; text-align: center; letter-spacing: .3px; }
+.band > h2 { font-size: 19px; }
+.band > h2.layer { text-align: left; padding-left: 0; }
+.box > h3 { font-size: 15px; }
+.box .box > h3 { font-size: 13px; }
+.box > h3.left { text-align: left; padding-left: 0; }
+.box > h3 .tn { font-weight: normal; }
+.sub { font-size: 12px; text-align: center; margin: -4px 0 8px; }
+.mt { margin-top: 10px; }
+
+/* layouts */
+.lay { gap: 8px; }
+.lay.row { display: flex; flex-wrap: wrap; justify-content: center; }
+.lay.row > * { flex: 1 1 0; min-width: 0; }
+.lay.grid { display: grid; }
+.lay.grid > * { min-width: 0; }
+.lay.stack { display: flex; flex-direction: column; }
+.vstack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+/* elements */
+.el {
+  position: relative; background: var(--el); border: 1px solid var(--line); border-radius: 4px;
+  padding: 6px 22px 6px 8px; min-height: 44px; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; font-size: 12.5px; line-height: 1.25; overflow-wrap: break-word; hyphens: manual;
+}
+.el > .n { font-weight: bold; }
+.el > small { display: block; font-size: 11px; margin-top: 2px; }
+.el > .tag { display: inline-block; font-size: 10px; font-weight: bold; border: 1px solid var(--line); border-radius: 8px; padding: 0 5px; margin-top: 3px; background: #fff; }
+.el.v-dashed { border-style: dashed; }
+.el.v-rounded { border-radius: 14px; }
+.el.v-emphasis { font-size: 13px; min-height: 64px; padding-right: 18px; }
+.el.v-emphasis > .n { text-transform: uppercase; }
+.el.v-compact { font-size: 11px; padding-right: 20px; }
+.el.v-plain { background: #fff; }
+.s-strategy .el { border-radius: 10px; }
+.s-capabilities .el { border-radius: 8px; }
+.s-technology .lay > .el, .s-technology .nodes > .el { border-radius: 10px; }
+.inf-mark { font-size: 9px; margin-left: 1px; }
+
+/* actors */
+.grp { position: relative; background: var(--in); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px 8px; }
+.grp > .lab { text-align: center; font-size: 12px; margin: 0 18px 4px; }
+
+/* business layer */
+.biz-body { display: grid; gap: 10px; margin-top: 10px; }
+.biz-body > * { min-width: 0; }
+.flow { display: flex; align-items: stretch; gap: 3px; }
+.flow > .el { flex: 1 1 0; }
+.flow > .el.v-emphasis { padding: 18px 6px 6px; }
+.flow > .arr { flex: 0 0 auto; align-self: center; font-size: 15px; font-weight: bold; color: #6b5a3a; line-height: 1; }
+
+/* data and technology */
+.band.fill { display: flex; flex-direction: column; }
+.band.fill > .grow { flex: 1 1 auto; }
+.data-grid { display: grid; gap: 8px; align-content: stretch; }
+.data-grid > .el { min-height: 62px; }
+.tech-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 10px; }
+.tech-body > * { min-width: 0; }
+.nodes { display: grid; gap: 8px; }
+.strip > .lay { padding: 0 24px; }
+
+/* side narratives (demand / value): solid column, one white note centred */
+.side { display: flex; flex-direction: column; }
+.side > h2 { margin: 0; }
+.paper {
+  margin: auto 0; background: #fff; border: 1px solid #777; padding: 14px;
+  font-size: 17px; font-weight: bold; line-height: 1.35;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+}
+.paper p { margin: 0 0 10px; }
+.paper .src { font-size: 13px; font-weight: normal; margin: 0; }
+
+/* cross-cutting lateral layers: one continuous frame, one cell per layer row
+   that fills the whole row height */
+.lateral-frame > h2 { font-size: 17px; }
+.lateral-cell { z-index: 1; padding: 0 10px; display: flex; flex-direction: column; }
+.lateral-cell.first { padding-top: 70px; }
+.lateral-cell.last { padding-bottom: 10px; }
+.lateral-cell > .box { flex: 1 1 auto; display: flex; flex-direction: column; }
+.lateral-cell > .box > .lay { flex: 1 1 auto; justify-content: center; align-content: center; }
+
+.footer { font-size: 12px; color: #444; display: flex; justify-content: space-between; gap: 20px; padding: 0 4px 4px; }
+
+.slot > .band { height: 100%; }
+.k-actor > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Ccircle%20cx%3D%277%27%20cy%3D%273%27%20r%3D%272%27%2F%3E%3Cpath%20d%3D%27M7%205v4M3.5%206.5h7M7%209l-3%204M7%209l3%204%27%2F%3E%3C%2Fsvg%3E"); }
+.k-goal > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Ccircle%20cx%3D%277%27%20cy%3D%277%27%20r%3D%276%27%2F%3E%3Ccircle%20cx%3D%277%27%20cy%3D%277%27%20r%3D%273.5%27%2F%3E%3Ccircle%20cx%3D%277%27%20cy%3D%277%27%20r%3D%271%27%20fill%3D%27%23000%27%2F%3E%3C%2Fsvg%3E"); }
+.k-capability > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M1%2013h12V1H9v4H5v4H1z%27%2F%3E%3Cpath%20d%3D%27M9%205v8M5%209v4%27%2F%3E%3C%2Fsvg%3E"); }
+.k-service > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Crect%20x%3D%271%27%20y%3D%274%27%20width%3D%2712%27%20height%3D%276%27%20rx%3D%273%27%2F%3E%3C%2Fsvg%3E"); }
+.k-process > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M1%205h7V2l5%205-5%205V9H1z%27%2F%3E%3C%2Fsvg%3E"); }
+.k-function > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M1%203l3%204-3%204h9l3-4-3-4z%27%2F%3E%3C%2Fsvg%3E"); }
+.k-component > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Crect%20x%3D%274%27%20y%3D%271%27%20width%3D%279%27%20height%3D%2712%27%2F%3E%3Crect%20x%3D%271.5%27%20y%3D%273.5%27%20width%3D%275%27%20height%3D%272.5%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%271.5%27%20y%3D%278%27%20width%3D%275%27%20height%3D%272.5%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E"); }
+.k-interface > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%277%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M1%207h4.5%27%2F%3E%3C%2Fsvg%3E"); }
+.k-data > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Crect%20x%3D%271%27%20y%3D%272%27%20width%3D%2712%27%20height%3D%2710%27%2F%3E%3Cpath%20d%3D%27M1%205h12%27%2F%3E%3C%2Fsvg%3E"); }
+.k-node > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M1%204h9v9H1zM1%204l3-3h9v9l-3%203M10%204l3-3%27%2F%3E%3C%2Fsvg%3E"); }
+.k-device > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Crect%20x%3D%272%27%20y%3D%271.5%27%20width%3D%2710%27%20height%3D%277%27%20rx%3D%271%27%2F%3E%3Cpath%20d%3D%27M1%2012.5h12l-1.5-4h-9z%27%2F%3E%3C%2Fsvg%3E"); }
+.k-principle > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2712%27%20height%3D%2712%27%2F%3E%3Cpath%20d%3D%27M7%203v5M7%2010v1%27%2F%3E%3C%2Fsvg%3E"); }
+.k-framework > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M1%203h5l1%202h6v7H1z%27%2F%3E%3C%2Fsvg%3E"); }
+.k-location > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M7%2013S2.5%208%202.5%205a4.5%204.5%200%200%201%209%200C11.5%208%207%2013%207%2013z%27%2F%3E%3C%2Fsvg%3E"); }
+.k-value > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cellipse%20cx%3D%277%27%20cy%3D%277%27%20rx%3D%276%27%20ry%3D%274%27%2F%3E%3C%2Fsvg%3E"); }
+.k-chain > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Crect%20x%3D%271%27%20y%3D%274.5%27%20width%3D%276%27%20height%3D%275%27%20rx%3D%272.5%27%2F%3E%3Crect%20x%3D%277%27%20y%3D%274.5%27%20width%3D%276%27%20height%3D%275%27%20rx%3D%272.5%27%2F%3E%3C%2Fsvg%3E"); }
+.k-risk > .ic { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2014%2014%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.1%27%3E%3Cpath%20d%3D%27M7%201.5l6%2011H1z%27%2F%3E%3Cpath%20d%3D%27M7%205.5v3.5M7%2010.5v1%27%2F%3E%3C%2Fsvg%3E"); }
+</style>
+</head>
+<body>
+<div id="fit" style="width: 2500px"><div class="sheet" style="width: 2500px; grid-template-columns: 250px minmax(0, 1fr) 290px 290px 250px">
+<div class="slot" style="grid-column: 2 / 5; grid-row: 1 / 2"><section class="band s-actors k-actor" data-path="actors"><h2>ACTORES</h2><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px">
+<div class="grp k-actor" data-path="actors.groups[0]"><div class="lab">Externos (cadena comercial y mercado)</div><i class="ic" aria-hidden="true"></i>
+<div class="lay row">
+<div class="el k-actor" data-path="actors.groups[0].items[0]"><span class="n">Comprador de supermercado</span><small>Compras y aseguramiento de calidad</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="actors.groups[0].items[1]"><span class="n">Consumidor final</span><small>Visitante que escanea el QR</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="actors.groups[0].items[2]"><span class="n">Cadenas de supermercados</span><small>Cencosud, Supermercados Peruanos, Tottus</small><i class="ic" aria-hidden="true"></i></div>
+</div></div>
+<div class="grp k-actor" data-path="actors.groups[1]"><div class="lab">Internos (piscigranja cliente)</div><i class="ic" aria-hidden="true"></i>
+<div class="lay row">
+<div class="el k-actor" data-path="actors.groups[1].items[0]"><span class="n">Administrador de piscigranja</span><small>ROLE_ADMIN</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="actors.groups[1].items[1]"><span class="n">Piscicultor</span><small>Operario de campo</small><i class="ic" aria-hidden="true"></i></div>
+</div></div>
+<div class="grp k-actor" data-path="actors.groups[2]"><div class="lab">Proveedor de la solución y entorno</div><i class="ic" aria-hidden="true"></i>
+<div class="lay row">
+<div class="el k-actor" data-path="actors.groups[2].items[0]"><span class="n">Equipo Verifish</span><small>Startup, 5 integrantes</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="actors.groups[2].items[1]"><span class="n">Proveedores de servicios</span><small>Stripe, Firebase, RPC</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor inferred" data-path="actors.groups[2].items[2]"><span class="n">SANIPES / PRODUCE<sup class="inf-mark">*</sup></span><small>Entidades del sector</small><i class="ic" aria-hidden="true"></i></div>
+</div></div>
+</div>
+</section></div>
+<div class="slot" style="grid-column: 2 / 5; grid-row: 2 / 3"><section class="band s-strategy k-goal" data-path="strategy"><h2>ALINEAMIENTO ESTRATÉGICO</h2><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div class="lay stack">
+<div class="el k-goal" data-path="strategy.statements[0]"><span class="n">MISIÓN</span><small>Transformación digital acuícola con IoT de monitoreo y trazabilidad verificable por lote</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal" data-path="strategy.statements[1]"><span class="n">VISIÓN 2030</span><small>Referente en monitoreo, analítica y trazabilidad verificable en América Latina</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+<div class="lay stack">
+<div class="el k-goal" data-path="strategy.goals[0]"><span class="n">G1 · 50 estanques con monitoreo activo en 6 meses</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal" data-path="strategy.goals[1]"><span class="n">G2 · Reducir al menos 15% los eventos de mortalidad masiva</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal" data-path="strategy.goals[2]"><span class="n">G3 · Certificado verificable para el 100% de los lotes piloto</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+<div class="lay stack">
+<div class="el k-goal" data-path="strategy.goals[3]"><span class="n">G4 · 20% de las granjas piloto contrata TRACE</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal" data-path="strategy.goals[4]"><span class="n">G5 · Un supermercado verifica lotes reales en menos de 1 minuto</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-principle" data-path="strategy.model[0]"><span class="n">MODELO DE NEGOCIO SaaS B2B</span><small>Suscripción mensual por estanque y complemento TRACE</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</div>
+</section></div>
+<div class="slot" style="grid-column: 2 / 5; grid-row: 3 / 4"><section class="band s-capabilities k-capability" data-path="capabilities"><h2>CAPACIDADES DE VERIFISH</h2><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: repeat(7, minmax(0, 1fr))">
+<div class="el k-capability" data-path="capabilities.items[0]"><span class="n">Monitoreo IoT en tiempo real</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[1]"><span class="n">Cálculo del Índice de Calidad del Agua (ICA)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[2]"><span class="n">Alerta temprana y respuesta a emergencias</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[3]"><span class="n">Control remoto de actuadores</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[4]"><span class="n">Operación autónoma en el borde (Edge)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[5]"><span class="n">Trazabilidad por lote</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[6]"><span class="n">Certificación verificable con blockchain</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[7]"><span class="n">Gestión de estanques y equipos</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[8]"><span class="n">Analítica histórica y reportes</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[9]"><span class="n">Gestión de suscripciones y cobros</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[10]"><span class="n">Seguridad y aislamiento por granja</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[11]"><span class="n">Interoperabilidad con terceros</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[12]"><span class="n">Experiencia del cliente (web, móvil, i18n)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-capability" data-path="capabilities.items[13]"><span class="n">Integración y despliegue continuo</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<aside class="band side s-demand k-location" data-path="demand" style="grid-column: 1 / 2; grid-row: 4 / 8">
+<h2>DEMANDA</h2><i class="ic" aria-hidden="true"></i><div class="paper"><p>Las piscigranjas de trucha altoandinas sufren mortalidad masiva por cambios en la calidad del agua que se detectan tarde: el control es manual, esporádico y sin historial.</p><p>Un solo evento puede matar hasta 200 000 truchas y costar más de S/ 300 000.</p><p>Los supermercados no tienen evidencia verificable del origen ni de las condiciones de cría de cada lote.</p><p class="src">(Informe del proyecto Verifish (capítulos I a VII), 1.2.1 (5W+2H))</p></div></aside>
+<div class="slot" style="grid-column: 2 / 3; grid-row: 4 / 5"><section class="band s-business k-value" data-path="layers.business"><h2 class="layer">ARQUITECTURA DE NEGOCIO</h2><i class="ic" aria-hidden="true"></i>
+<section class="box k-capability" data-path="layers.business.frameworks"><h3>ALINEAMIENTO NORMATIVO / MARCOS DE REFERENCIA</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay row">
+<div class="el k-framework v-dashed" data-path="layers.business.frameworks.items[0]"><span class="n">Marcos para la trazabilidad</span><small>Estándar GDST (eventos críticos y datos clave) y GS1 EPCIS 2.0</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-framework v-dashed" data-path="layers.business.frameworks.items[1]"><span class="n">Marcos para la certificación</span><small>Marca de Certificación SANIPES y ASC (complementarias)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-framework v-dashed" data-path="layers.business.frameworks.items[2]"><span class="n">Marcos para los procesos</span><small>Scrum por sprints, GitFlow, SemVer y Conventional Commits</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-framework v-dashed" data-path="layers.business.frameworks.items[3]"><span class="n">Marcos para las aplicaciones</span><small>Material Design, i18n en_US / es_419 y ARIA (TC10)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-framework v-dashed" data-path="layers.business.frameworks.items[4]"><span class="n">Marcos para los datos</span><small>Solo hashes on-chain, nunca datos comerciales (TC08)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-framework v-dashed" data-path="layers.business.frameworks.items[5]"><span class="n">Marcos para la seguridad</span><small>JWT por granja, firma HMAC y pagos sin datos de tarjeta (TC06)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-framework v-dashed" data-path="layers.business.frameworks.items[6]"><span class="n">Marcos para la infraestructura</span><small>Bajo costo (TC01) y conectividad rural intermitente (TC03)</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<div class="biz-body" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 4.4fr) minmax(0, 1.15fr)">
+<section class="box k-goal" data-path="layers.business.knowledge"><h3>GESTIÓN DEL CONOCIMIENTO</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-actor" data-path="layers.business.knowledge.items[0]"><span class="n">Entrevistas a los 3 segmentos y User Personas</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.knowledge.items[1]"><span class="n">Ubiquitous Language compartido</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.knowledge.items[2]"><span class="n">EventStorming y Domain Message Flows</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.knowledge.items[3]"><span class="n">Documentación OpenAPI y del informe en GitHub</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box k-goal" data-path="layers.business.change"><h3>GESTIÓN DEL CAMBIO</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-actor" data-path="layers.business.change.items[0]"><span class="n">Del cuaderno y WhatsApp al registro digital</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.change.items[1]"><span class="n">Interfaz de campo en 2 toques (QA-09)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.change.items[2]"><span class="n">Piloto con granjas y un supermercado</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.change.items[3]"><span class="n">Demostración con maqueta en ferias de PRODUCE</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<div class="vstack">
+<section class="box k-actor" data-path="layers.business.organization"><h3>ESTRUCTURA ORGANIZACIONAL</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 10px">
+<section class="box k-actor" data-path="layers.business.organization.units[0]"><h3>PISCIGRANJA CLIENTE</h3><div class="sub">Granja → Estanques → Lotes</div><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-actor" data-path="layers.business.organization.units[0].items[0]"><span class="n">Administrador</span><small>Planifica, paga y certifica</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[0].items[1]"><span class="n">Piscicultores</span><small>Rondas, alertas y equipos</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[0].items[2]"><span class="n">Estanques y lotes</span><small>Unidad de producción</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box k-actor" data-path="layers.business.organization.units[1]"><h3>VERIFISH</h3><div class="sub">Áreas de trabajo del equipo</div><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div class="el k-actor" data-path="layers.business.organization.units[1].items[0]"><span class="n">Producto y UX</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[1].items[1]"><span class="n">Backend</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[1].items[2]"><span class="n">Web y móvil</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[1].items[3]"><span class="n">Edge / IoT</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[1].items[4]"><span class="n">Despliegue</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box k-actor" data-path="layers.business.organization.units[2]"><h3>CANAL MODERNO</h3><div class="sub">316 supermercados en el Perú</div><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-actor" data-path="layers.business.organization.units[2].items[0]"><span class="n">Cencosud</span><small>Wong, Metro</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[2].items[1]"><span class="n">Supermercados Peruanos</span><small>Plaza Vea, Vivanda, Mass</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-actor" data-path="layers.business.organization.units[2].items[2]"><span class="n">Tottus</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+</div>
+</section>
+<section class="box k-service" data-path="layers.business.services"><h3>SERVICIOS DE NEGOCIO</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px">
+<section class="box k-service" data-path="layers.business.services.external"><h3>SERVICIOS EXTERNOS (públicos)</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-service v-rounded" data-path="layers.business.services.external.items[0]"><span class="n">Verificación de lotes por QR, sin cuenta</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.external.items[1]"><span class="n">Catálogo de planes y contacto de ventas</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.external.items[2]"><span class="n">Propuesta de valor, sección YakuTrace y FAQ</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box k-service" data-path="layers.business.services.internal"><h3>SERVICIOS INTERNOS (para la piscigranja)</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[0]"><span class="n">Monitoreo de estanques</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[1]"><span class="n">Alertas push y por correo</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[2]"><span class="n">Control de aireador y filtros</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[3]"><span class="n">Gestión de lotes e hitos</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[4]"><span class="n">Emisión y revocación de certificados</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[5]"><span class="n">Reportes, tendencias y auditoría de respuesta</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[6]"><span class="n">Gestión de usuarios y estanques</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.business.services.internal.items[7]"><span class="n">Suscripción y plan TRACE</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+</div>
+</section>
+<section class="box k-process" data-path="layers.business.processes"><h3>PROCESOS: CICLO PRODUCTIVO Y DE TRAZABILIDAD DEL LOTE</h3><i class="ic" aria-hidden="true"></i>
+<div class="flow">
+<div class="el k-function v-emphasis" data-path="layers.business.processes.stages[0]"><span class="n">Siembra del lote</span><i class="ic" aria-hidden="true"></i></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="el k-function v-emphasis" data-path="layers.business.processes.stages[1]"><span class="n">Monitoreo y respuesta</span><i class="ic" aria-hidden="true"></i></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="el k-function v-emphasis" data-path="layers.business.processes.stages[2]"><span class="n">Registro de hitos</span><i class="ic" aria-hidden="true"></i></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="el k-function v-emphasis" data-path="layers.business.processes.stages[3]"><span class="n">Cosecha</span><i class="ic" aria-hidden="true"></i></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="el k-function v-emphasis" data-path="layers.business.processes.stages[4]"><span class="n">Certificación y anclaje</span><i class="ic" aria-hidden="true"></i></div>
+<span class="arr" aria-hidden="true">→</span>
+<div class="el k-function v-emphasis" data-path="layers.business.processes.stages[5]"><span class="n">Verificación del comprador</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+<div class="mt"><div class="el k-function v-rounded" data-path="layers.business.processes.crossCutting[0]"><span class="n">SUSCRIPCIÓN Y FACTURACIÓN RECURRENTE (proceso transversal)</span><i class="ic" aria-hidden="true"></i></div></div>
+</section>
+</div>
+<section class="box k-goal" data-path="layers.business.dataGovernance"><h3>GESTIÓN Y GOBIERNO DE DATOS</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-goal v-rounded" data-path="layers.business.dataGovernance.items[0]"><span class="n">Recolección</span><small>pH, temperatura y turbidez</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal v-rounded" data-path="layers.business.dataGovernance.items[1]"><span class="n">Validación</span><small>Firma HMAC y filtro de falsos positivos</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal v-rounded" data-path="layers.business.dataGovernance.items[2]"><span class="n">Análisis</span><small>ICA y rangos óptimos por estanque</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal v-rounded" data-path="layers.business.dataGovernance.items[3]"><span class="n">Consolidación</span><small>Resúmenes de calidad cerrados</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-goal v-rounded" data-path="layers.business.dataGovernance.items[4]"><span class="n">Indicadores</span><small>% en rango, cobertura y tiempo de respuesta</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+</div>
+</section></div>
+<div class="slot" style="grid-column: 2 / 3; grid-row: 5 / 6"><section class="band s-application k-component" data-path="layers.application"><h2 class="layer">ARQUITECTURA DE APLICACIONES</h2><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px">
+<section class="box k-component" data-path="layers.application.core"><h3 class="left">YAKUCONTROL BACKEND · MONOLITO MODULAR <span class="tn">(Spring Boot 3.4, Spring Modulith)</span></h3><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+<div class="el k-component" data-path="layers.application.core.items[0]"><span class="n">IAM</span><small>JWT, roles y Farm Key</small><span class="tag">Generic</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.core.items[1]"><span class="n">Equipment</span><small>Estanques, sensores y actuadores</small><span class="tag">Supporting</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.core.items[2]"><span class="n">Telemetry</span><small>Ingesta, ICA y resúmenes</small><span class="tag">Core</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.core.items[3]"><span class="n">Notification</span><small>Alertas y acciones de emergencia</small><span class="tag">Core</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.core.items[4]"><span class="n">Payment</span><small>Suscripción y add-on TRACE</small><span class="tag">Generic</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.core.items[5]"><span class="n">Traceability</span><small>Lotes, hitos y certificados</small><span class="tag">Core</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+<div class="lay grid mt" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+<div class="el k-function v-compact" data-path="layers.application.core.jobs[0]"><span class="n">QualitySummaryScheduler</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-function v-compact" data-path="layers.application.core.jobs[1]"><span class="n">AnchorOutboxWorker</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-function v-compact" data-path="layers.application.core.jobs[2]"><span class="n">NotificationDeliveryRetryJob</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box k-component" data-path="layers.application.clients"><h3>APLICACIONES CLIENTE</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-component" data-path="layers.application.clients.items[0]"><span class="n">App móvil</span><small>Flutter (Android) · piscicultor</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.clients.items[1]"><span class="n">Web App</span><small>Flutter Web · administrador y verificación pública</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.clients.items[2]"><span class="n">Landing Page</span><small>HTML5, CSS3 y JavaScript</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box k-component" data-path="layers.application.itServices"><h3>SERVICIOS DE TI</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-service" data-path="layers.application.itServices.items[0]"><span class="n">API REST + OpenAPI / Swagger</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service" data-path="layers.application.itServices.items[1]"><span class="n">Eventos de dominio en proceso</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service" data-path="layers.application.itServices.items[2]"><span class="n">Puertos y adaptadores (ACL)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service" data-path="layers.application.itServices.items[3]"><span class="n">Edge API</span><small>Ingesta MQTT, ICA y firma</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box k-component" data-path="layers.application.thirdParty"><h3>SOLUCIONES DE TERCEROS</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-component" data-path="layers.application.thirdParty.items[0]"><span class="n">Stripe</span><small>Pagos y webhooks firmados</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.thirdParty.items[1]"><span class="n">Firebase Cloud Messaging</span><small>Notificaciones push</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.thirdParty.items[2]"><span class="n">Servicio de correo</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="layers.application.thirdParty.items[3]"><span class="n">API meteorológica</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+</div>
+</section></div>
+<div class="slot" style="grid-column: 2 / 3; grid-row: 6 / 7"><section class="band s-data fill k-data" data-path="layers.data"><h2 class="layer">ARQUITECTURA DE DATOS</h2><i class="ic" aria-hidden="true"></i>
+<div class="data-grid grow" style="grid-template-columns: repeat(7, minmax(0, 1fr))">
+<div class="el k-data" data-path="layers.data.items[0]"><span class="n">Base operativa PostgreSQL 16</span><small>Un esquema por Bounded Context</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-data" data-path="layers.data.items[1]"><span class="n">Serie temporal de lecturas</span><small>TimescaleDB (hypertables)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-data" data-path="layers.data.items[2]"><span class="n">Resúmenes de calidad</span><small>Cerrados por día, semana y mes</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-data" data-path="layers.data.items[3]"><span class="n">Datos de trazabilidad</span><small>Lotes, hitos y certificados</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-data" data-path="layers.data.items[4]"><span class="n">Suscripciones y facturas</span><small>Planes BASIC, PRO, ENTERPRISE</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-data" data-path="layers.data.items[5]"><span class="n">Cola resiliente del Edge</span><small>Redis</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-principle" data-path="layers.data.governance[0]"><span class="n">GOBIERNO DE DATOS</span><small>Aislamiento por farmId en cada consulta</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<div class="slot" style="grid-column: 2 / 3; grid-row: 7 / 8"><section class="band s-technology k-node" data-path="layers.technology"><h2 class="layer">ARQUITECTURA TECNOLÓGICA</h2><i class="ic" aria-hidden="true"></i>
+<div class="tech-body">
+<div class="vstack">
+<div class="nodes" style="grid-template-columns: repeat(7, minmax(0, 1fr))">
+<div class="el k-device" data-path="layers.technology.nodes[0]"><span class="n">Dispositivo IoT</span><small>Arduino UNO, sensores y actuadores</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node" data-path="layers.technology.nodes[1]"><span class="n">Edge en Railway</span><small>Flask, Mosquitto y Redis</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node" data-path="layers.technology.nodes[2]"><span class="n">Azure App Service</span><small>Java 17, Brazil South</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node" data-path="layers.technology.nodes[3]"><span class="n">Azure Database for PostgreSQL</span><small>Servidor flexible</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node" data-path="layers.technology.nodes[4]"><span class="n">Firebase Hosting y App Distribution</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node" data-path="layers.technology.nodes[5]"><span class="n">Netlify</span><small>Hosting estático con CDN</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-device" data-path="layers.technology.nodes[6]"><span class="n">Smartphone del piscicultor</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+<section class="box strip k-risk" data-path="layers.technology.risks"><h3>Gestión de riesgos</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay row">
+<div class="el k-risk v-rounded" data-path="layers.technology.risks.items[0]"><span class="n">Conectividad intermitente → Edge (AD-01)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-risk v-rounded" data-path="layers.technology.risks.items[1]"><span class="n">Red caída → Outbox (AD-10)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-risk v-rounded" data-path="layers.technology.risks.items[2]"><span class="n">Réplicas → bloqueo (AD-14)</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+<section class="box strip k-service" data-path="layers.technology.security"><h3>Seguridad de la información / Ciberseguridad</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay row">
+<div class="el k-service v-rounded" data-path="layers.technology.security.items[0]"><span class="n">Autenticación JWT</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.technology.security.items[1]"><span class="n">Autorización ROLE_ADMIN / OPERATOR</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.technology.security.items[2]"><span class="n">Firma HMAC de lecturas (AD-12)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.technology.security.items[3]"><span class="n">Webhooks de Stripe validados</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+</div>
+<section class="box k-process" data-path="layers.technology.governance"><h3>GOBERNANZA TECNOLÓGICA</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-service v-rounded" data-path="layers.technology.governance.items[0]"><span class="n">GitHub y GitHub Actions (CI/CD)</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.technology.governance.items[1]"><span class="n">Pruebas JUnit, Cucumber y pytest</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="layers.technology.governance.items[2]"><span class="n">Arquitectura hexagonal (AD-05)</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section>
+</div>
+</section></div>
+<aside class="band lateral-frame s-lateral-1 k-chain" data-path="laterals[0]" style="grid-column: 3 / 4; grid-row: 4 / 8">
+<h2>CAPA DE CONFIANZA BLOCKCHAIN · YakuTrace</h2><i class="ic" aria-hidden="true"></i></aside>
+<div class="lateral-cell s-lateral-1 first" style="grid-column: 3 / 4; grid-row: 4 / 5"><section class="box k-chain" data-path="laterals[0].sections.business"><h3>NEGOCIO</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-service v-rounded" data-path="laterals[0].sections.business.items[0]"><span class="n">Certificado verificable del lote</span><small>Registro inalterado, no garantía absoluta</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="laterals[0].sections.business.items[1]"><span class="n">Complemento TRACE</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded" data-path="laterals[0].sections.business.items[2]"><span class="n">Estados: pendiente, anclado, revocado</span><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<div class="lateral-cell s-lateral-1" style="grid-column: 3 / 4; grid-row: 5 / 6"><section class="box k-chain" data-path="laterals[0].sections.application"><h3>APLICACIONES</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-component" data-path="laterals[0].sections.application.items[0]"><span class="n">LedgerPort y adaptador</span><small>Aísla la red del dominio (AD-05, AD-09)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component" data-path="laterals[0].sections.application.items[1]"><span class="n">Verificación pública en servidor</span><small>Recalcula y compara la huella (AD-11)</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<div class="lateral-cell s-lateral-1" style="grid-column: 3 / 4; grid-row: 6 / 7"><section class="box k-chain" data-path="laterals[0].sections.data"><h3>DATOS</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div class="el k-data" data-path="laterals[0].sections.data.items[0]"><span class="n">Huella SHA-256</span><small>Del contenido canónico (AD-08)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-data" data-path="laterals[0].sections.data.items[1]"><span class="n">anchor_outbox</span><small>tx hash, bloque y reintentos</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<div class="lateral-cell s-lateral-1 last" style="grid-column: 3 / 4; grid-row: 7 / 8"><section class="box k-chain" data-path="laterals[0].sections.technology"><h3>TECNOLOGÍA</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-node" data-path="laterals[0].sections.technology.items[0]"><span class="n">Smart contract (Solidity)</span><small>Solo el backend puede escribir</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node" data-path="laterals[0].sections.technology.items[1]"><span class="n">Red EVM de pruebas configurable</span><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node" data-path="laterals[0].sections.technology.items[2]"><span class="n">Proveedor RPC</span><small>JSON-RPC</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<aside class="band lateral-frame s-lateral-2 k-function" data-path="laterals[1]" style="grid-column: 4 / 5; grid-row: 4 / 8">
+<h2>CAPA DE INTELIGENCIA ARTIFICIAL · YakuIA</h2><i class="ic" aria-hidden="true"></i></aside>
+<div class="lateral-cell s-lateral-2 first" style="grid-column: 4 / 5; grid-row: 4 / 5"><section class="box k-function" data-path="laterals[1].sections.business"><h3>NEGOCIO</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-service v-rounded inferred" data-path="laterals[1].sections.business.items[0]"><span class="n">Alertas predictivas de mortalidad<sup class="inf-mark">*</sup></span><small>Anticipa el riesgo antes del umbral (G2)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded inferred" data-path="laterals[1].sections.business.items[1]"><span class="n">Rangos óptimos sugeridos por estanque<sup class="inf-mark">*</sup></span><small>Aprende del ICA histórico</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-service v-rounded inferred" data-path="laterals[1].sections.business.items[2]"><span class="n">Detección de anomalías por lote<sup class="inf-mark">*</sup></span><small>Apoya la verificación de trazabilidad</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<div class="lateral-cell s-lateral-2" style="grid-column: 4 / 5; grid-row: 5 / 6"><section class="box k-function" data-path="laterals[1].sections.application"><h3>APLICACIONES</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-component inferred" data-path="laterals[1].sections.application.items[0]"><span class="n">Servicio de inferencia<sup class="inf-mark">*</sup></span><small>Modelos expuestos por API a Telemetry y Notification</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-component inferred" data-path="laterals[1].sections.application.items[1]"><span class="n">Pipeline de entrenamiento<sup class="inf-mark">*</sup></span><small>Reentrena con lecturas y eventos cerrados</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<div class="lateral-cell s-lateral-2" style="grid-column: 4 / 5; grid-row: 6 / 7"><section class="box k-function" data-path="laterals[1].sections.data"><h3>DATOS</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+<div class="el k-data inferred" data-path="laterals[1].sections.data.items[0]"><span class="n">Dataset histórico<sup class="inf-mark">*</sup></span><small>Lecturas y resúmenes de calidad</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-data inferred" data-path="laterals[1].sections.data.items[1]"><span class="n">Registro de modelos y predicciones<sup class="inf-mark">*</sup></span><small>Versión, métricas y resultado</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<div class="lateral-cell s-lateral-2 last" style="grid-column: 4 / 5; grid-row: 7 / 8"><section class="box k-function" data-path="laterals[1].sections.technology"><h3>TECNOLOGÍA</h3><i class="ic" aria-hidden="true"></i>
+<div class="lay stack">
+<div class="el k-node inferred" data-path="laterals[1].sections.technology.items[0]"><span class="n">Inferencia ligera en el Edge<sup class="inf-mark">*</sup></span><small>Opera con conectividad intermitente (AD-01)</small><i class="ic" aria-hidden="true"></i></div>
+<div class="el k-node inferred" data-path="laterals[1].sections.technology.items[1]"><span class="n">Entorno de entrenamiento y servicio<sup class="inf-mark">*</sup></span><small>Procesamiento de modelos en la nube</small><i class="ic" aria-hidden="true"></i></div>
+</div>
+</section></div>
+<aside class="band side s-value k-value" data-path="value" style="grid-column: 5 / 6; grid-row: 4 / 8">
+<h2>OFERTA DE VALOR</h2><i class="ic" aria-hidden="true"></i><div class="paper"><p>Monitoreo preventivo del agua con alertas en menos de 10 segundos y control remoto de equipos, para reducir la mortalidad en las piscigranjas.</p><p>Certificado por lote con código QR, verificable en menos de 3 segundos y sin crear cuenta.</p><p>Todo mediante una suscripción SaaS accesible para pequeños y medianos productores.</p><p class="src">(Informe del proyecto Verifish (capítulos I a VII), 4.1.2.2)</p></div></aside>
+<div class="footer" style="grid-column: 1 / 6; grid-row: 8 / 9"><span>* Elemento inferido: no figura textualmente en la fuente.</span><span>Verifish · YakuControl + YakuTrace · Arquitectura empresarial · Elaborado con ArquiChef a partir de: Informe del proyecto Verifish (capítulos I a VII)</span></div>
+</div></div>
+<script>(function(){var f=document.getElementById('fit');if(!f)return;var w=f.offsetWidth;function r(){var s=Math.min(1,window.innerWidth/w);f.style.transform='scale('+s+')';document.body.style.height=(f.offsetHeight*s)+'px';}window.addEventListener('resize',r);r();})();</script>
+</body>
+</html>

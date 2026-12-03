@@ -1,0 +1,97 @@
+// C4 Container · Verifish · YakuControl + YakuTrace
+// Render: dot -Tpng -Gdpi=150 c2-contenedores.dot -o c2-contenedores.png
+digraph containers {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=26, labelloc=t, labeljust=l, nodesep=0.5, ranksep=0.9, pad=0.4, newrank=true,
+         label=<<b>Contenedores (C4 nivel 2)</b>  <font point-size="18" color="#555555">Verifish · YakuControl + YakuTrace · monolito modular</font><br/> >];
+  node  [fontname="Liberation Sans", shape=box, style="rounded,filled", fontcolor=white, penwidth=0, fillcolor="#438DD5", margin="0.22,0.13", width=3.3];
+  edge  [fontname="Liberation Sans", fontsize=12, color="#555555", fontcolor="#333333", style=dashed, arrowsize=0.8];
+
+  subgraph cluster_granja {
+    label=<<b>Piscigranja cliente</b><br/><font point-size="12">[Usuarios internos · con cuenta]</font>>; fontsize=16; style="rounded,dashed"; color="#08427B"; fontcolor="#08427B"; penwidth=2;
+    admin [fillcolor="#08427B", width=3.6, label=<<b>Administrador de piscigranja</b><br/><font point-size="11">[Persona interna · ROLE_ADMIN]</font><br/><font point-size="12">Gestiona estanques, equipos, lotes,<br/>certificados y la suscripción.</font>>];
+    pisc  [fillcolor="#08427B", width=3.6, label=<<b>Piscicultor</b><br/><font point-size="11">[Persona interna]</font><br/><font point-size="12">Monitorea estanques, atiende alertas<br/>y activa actuadores en campo.</font>>];
+  }
+  subgraph cluster_cadena {
+    label=<<b>Cadena comercial</b><br/><font point-size="12">[Usuarios externos · sin cuenta, solo lectura]</font>>; fontsize=16; style="rounded,dashed"; color="#6B6B6B"; fontcolor="#555555"; penwidth=2;
+    comprador [fillcolor="#7A8B9C", width=3.6, label=<<b>Comprador de supermercado</b><br/><font point-size="11">[Persona externa]</font><br/><font point-size="12">Verifica el certificado de un lote<br/>escaneando su QR.</font>>];
+    consumidor [fillcolor="#7A8B9C", width=3.6, label=<<b>Consumidor final</b><br/><font point-size="11">[Persona externa]</font><br/><font point-size="12">Escanea el QR del empaque y ve<br/>el resumen público del lote.</font>>];
+  }
+
+  subgraph cluster_sistema {
+    label=<<b>YakuControl + YakuTrace</b><br/><font point-size="12">[Sistema de software · límite del sistema]</font>>; fontsize=18; style="rounded,dashed"; color="#1168BD"; fontcolor="#1168BD"; penwidth=2;
+
+    landing [label=<<b>Landing Page</b><br/><font point-size="11">[Aplicación web: HTML5, CSS3, JS]</font><br/><font point-size="12">Propuesta de valor, planes,<br/>sección YakuTrace y formulario de ventas.</font>>];
+    webapp  [label=<<b>Web App</b><br/><font point-size="11">[Aplicación web: Flutter Web]</font><br/><font point-size="12">Panel privado del administrador (JWT)<br/>y ruta pública de verificación, sin cuenta.</font>>];
+    movil   [label=<<b>App móvil</b><br/><font point-size="11">[Aplicación móvil: Flutter (Dart)]</font><br/><font point-size="12">Lecturas, alertas y control de actuadores<br/>en campo, offline-first.</font>>];
+    iot     [label=<<b>Dispositivo IoT</b><br/><font point-size="11">[Arduino UNO (C++)]</font><br/><font point-size="12">Sensores de temperatura, pH y turbidez<br/>y actuadores; umbrales críticos locales.</font>>];
+
+    backend [fillcolor="#1168BD", width=4.2, label=<<b>Backend (monolito modular)</b><br/><font point-size="11">[Servicio: Java 17, Spring Boot]</font><br/><font point-size="12">API REST con IAM, Equipment, Telemetry,<br/>Notification, Payment y Traceability;<br/>eventos de dominio en proceso.</font>>];
+    edgeapi [label=<<b>Edge API</b><br/><font point-size="11">[Servicio: Python, Flask]</font><br/><font point-size="12">Calcula el ICA, filtra falsos positivos,<br/>firma y reenvía las lecturas al backend.</font>>];
+
+    bd      [shape=cylinder, style=filled, label=<<b>Base de datos</b><br/><font point-size="11">[PostgreSQL + TimescaleDB]</font><br/><font point-size="12">Un esquema por bounded context, serie<br/>temporal de lecturas y predicciones.</font>>];
+    contrato [fillcolor="#2E8B57", label=<<b>Smart contract</b><br/><font point-size="11">[Solidity (EVM) · TraceabilityRegistry]</font><br/><font point-size="12">Registra y consulta huellas de hitos<br/>y certificados por lote.</font>>];
+    broker  [label=<<b>Broker MQTT</b><br/><font point-size="11">[Cola de mensajes: Eclipse Mosquitto]</font><br/><font point-size="12">Lecturas del dispositivo y<br/>órdenes de actuadores.</font>>];
+    cola    [shape=cylinder, style=filled, label=<<b>Cola de lecturas</b><br/><font point-size="11">[Redis]</font><br/><font point-size="12">Retiene lecturas mientras<br/>no hay conexión con el backend.</font>>];
+
+    subgraph cluster_ia {
+      label=<<b>YakuIA (propuesto *)</b><br/><font point-size="11">[Contenedores no implementados]</font>>; fontsize=14; style="rounded,dashed"; color="#E8A33D"; fontcolor="#B36B00"; penwidth=2;
+      inferencia [fillcolor="#F3B55B", fontcolor="#1F1F1F", label=<<b>Servicio de inferencia *</b><br/><font point-size="11">[Servicio: Python]</font><br/><font point-size="12">Riesgo de mortalidad, rangos sugeridos<br/>y anomalías por lote.</font>>];
+      entrenamiento [fillcolor="#F3B55B", fontcolor="#1F1F1F", label=<<b>Pipeline de entrenamiento *</b><br/><font point-size="11">[Job batch: Python]</font><br/><font point-size="12">Reentrena con lecturas y<br/>resúmenes de calidad cerrados.</font>>];
+      modelos [shape=cylinder, style=filled, fillcolor="#F3B55B", fontcolor="#1F1F1F", label=<<b>Registro de modelos *</b><br/><font point-size="11">[Almacén de objetos]</font><br/><font point-size="12">Versiones de modelos y métricas.</font>>];
+    }
+  }
+
+  subgraph cluster_ext {
+    label=<<b>Sistemas externos</b><br/><font point-size="12">[No los desarrolla Verifish]</font>>; fontsize=16; style="rounded,dashed"; color="#999999"; fontcolor="#555555"; penwidth=2;
+    stripe [fillcolor="#6B6B6B", width=2.8, label=<<b>Stripe</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Pagos y suscripciones.</font>>];
+    fcm    [fillcolor="#6B6B6B", width=2.8, label=<<b>Firebase Cloud Messaging</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Notificaciones push.</font>>];
+    smtp   [fillcolor="#6B6B6B", width=2.8, label=<<b>Servicio de correo</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Correos (SMTP).</font>>];
+    clima  [fillcolor="#6B6B6B", width=2.8, label=<<b>API meteorológica</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Pronóstico climático.</font>>];
+    evm    [fillcolor="#6B6B6B", width=2.8, label=<<b>Red EVM + proveedor RPC</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Red blockchain de pruebas.</font>>];
+  }
+
+  {rank=same; admin; pisc; comprador; consumidor;}
+  {rank=same; iot; movil; webapp; landing;}
+  {rank=same; edgeapi; backend; entrenamiento;}
+  {rank=same; evm; stripe; fcm; smtp; clima;}
+  modelos -> stripe [style=invis]; cola -> fcm [style=invis];
+
+  admin -> landing [label=<Conoce planes<br/>y contrata<br/><font point-size="10">[HTTPS]</font>>];
+  admin -> webapp  [label=<Gestiona la granja<br/><font point-size="10">[HTTPS · con cuenta]</font>>];
+  pisc  -> movil   [label=<Monitorea y actúa<br/><font point-size="10">[App Android · con cuenta]</font>>];
+  comprador -> webapp [label=<Verifica un certificado<br/>por QR<br/><font point-size="10">[HTTPS · ruta pública]</font>>];
+  consumidor -> webapp [label=<Ve el resumen<br/>público del lote<br/><font point-size="10">[HTTPS · ruta pública]</font>>];
+
+  webapp -> backend [label=<API REST<br/>(pública y con JWT)<br/><font point-size="10">[JSON/HTTPS]</font>>];
+  movil  -> backend [label=<API REST<br/><font point-size="10">[JSON/HTTPS]</font>>];
+  iot    -> broker  [label=<Publica lecturas<br/>y recibe órdenes<br/><font point-size="10">[MQTT]</font>>];
+  edgeapi -> broker [label=<Se suscribe<br/>a las lecturas<br/><font point-size="10">[MQTT]</font>>];
+  edgeapi -> cola   [label=<Encola lecturas<br/>pendientes<br/><font point-size="10">[Redis]</font>>];
+  edgeapi -> backend [label=<Envía lecturas firmadas<br/>(Farm Key)<br/><font point-size="10">[JSON/HTTPS]</font>>];
+  backend -> broker [label=<Publica órdenes<br/>de actuadores<br/><font point-size="10">[MQTT]</font>>];
+  backend -> bd     [label=<Lee y escribe<br/><font point-size="10">[JDBC]</font>>];
+  backend -> contrato [label=<Ancla y consulta<br/>hashes<br/><font point-size="10">[JSON-RPC (web3j)]</font>>];
+  backend -> inferencia [color="#E8A33D", label=<Solicita predicciones *<br/><font point-size="10">[JSON/HTTPS]</font>>];
+  inferencia -> modelos [color="#E8A33D", label=<Carga el modelo *<br/><font point-size="10">[HTTPS]</font>>];
+  entrenamiento -> modelos [color="#E8A33D", label=<Publica modelos *<br/><font point-size="10">[HTTPS]</font>>];
+  entrenamiento -> bd [color="#E8A33D", label=<Lee el histórico *<br/><font point-size="10">[SQL]</font>>];
+  contrato -> evm [label=<Se ejecuta en la red<br/><font point-size="10">[EVM]</font>>];
+  backend -> stripe [label=<Cobra y recibe<br/>webhooks<br/><font point-size="10">[HTTPS]</font>>];
+  backend -> fcm    [label=<Envía push<br/><font point-size="10">[HTTPS]</font>>];
+  backend -> smtp   [label=<Envía correos<br/><font point-size="10">[SMTP]</font>>];
+  backend -> clima  [label=<Consulta el pronóstico<br/><font point-size="10">[HTTPS]</font>>];
+
+  legend [shape=plain, style="", fontcolor="#333333", label=<
+    <table border="0" cellborder="0" cellspacing="6">
+      <tr><td align="left"><b>Leyenda</b></td>
+          <td bgcolor="#08427B" width="22"> </td><td align="left">Usuario interno</td>
+          <td bgcolor="#7A8B9C" width="22"> </td><td align="left">Usuario externo</td>
+          <td bgcolor="#438DD5" width="22"> </td><td align="left">Contenedor</td>
+          <td bgcolor="#1168BD" width="22"> </td><td align="left">Núcleo (backend)</td>
+          <td bgcolor="#2E8B57" width="22"> </td><td align="left">Smart contract</td>
+          <td bgcolor="#F3B55B" width="22"> </td><td align="left">YakuIA, propuesto (*)</td>
+          <td bgcolor="#6B6B6B" width="22"> </td><td align="left">Sistema externo</td>
+          <td align="left">- - →  quien inicia → de quien depende</td></tr>
+    </table>>];
+  smtp -> legend [style=invis];
+}
