@@ -1,0 +1,58 @@
+// C4 System Landscape · Verifish · YakuControl + YakuTrace
+// Render: dot -Tpng -Gdpi=150 c0-landscape.dot -o c0-landscape.png
+digraph landscape {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=26, labelloc=t, labeljust=l, nodesep=0.6, ranksep=1.0, pad=0.4, newrank=true,
+         label=<<b>Panorama de sistemas (C4 System Landscape)</b>  <font point-size="18" color="#555555">Verifish · YakuControl + YakuTrace</font><br/> >];
+  node  [fontname="Liberation Sans", shape=box, style="rounded,filled", fontcolor=white, color="#ffffff", penwidth=0, margin="0.25,0.15", width=3.6];
+  edge  [fontname="Liberation Sans", fontsize=12, color="#555555", fontcolor="#333333", style=dashed, arrowsize=0.8];
+
+  subgraph cluster_granja {
+    label=<<b>Piscigranja cliente</b><br/><font point-size="12">[Usuarios internos · con cuenta]</font>>; fontsize=16; style="rounded,dashed"; color="#08427B"; fontcolor="#08427B"; penwidth=2;
+    admin [fillcolor="#08427B", label=<<b>Administrador de piscigranja</b><br/><font point-size="11">[Persona interna]</font><br/><font point-size="12">Gestiona estanques, equipos, lotes,<br/>certificados y la suscripción.</font>>];
+    pisc  [fillcolor="#08427B", label=<<b>Piscicultor</b><br/><font point-size="11">[Persona interna]</font><br/><font point-size="12">Monitorea estanques, atiende alertas<br/>y activa actuadores en campo.</font>>];
+  }
+
+  subgraph cluster_cadena {
+    label=<<b>Cadena comercial</b><br/><font point-size="12">[Usuarios externos · sin cuenta, solo lectura]</font>>; fontsize=16; style="rounded,dashed"; color="#6B6B6B"; fontcolor="#555555"; penwidth=2;
+    comprador [fillcolor="#7A8B9C", label=<<b>Comprador de supermercado</b><br/><font point-size="11">[Persona externa]</font><br/><font point-size="12">Verifica el certificado de un lote<br/>escaneando su QR.</font>>];
+    consumidor [fillcolor="#7A8B9C", label=<<b>Consumidor final</b><br/><font point-size="11">[Persona externa]</font><br/><font point-size="12">Escanea el QR del empaque y ve<br/>el resumen público del lote.</font>>];
+  }
+
+  subgraph cluster_verifish {
+    label=<<b>Verifish</b><br/><font point-size="12">[Empresa · sistemas que desarrolla]</font>>; fontsize=16; style="rounded,dashed"; color="#1168BD"; fontcolor="#1168BD"; penwidth=2;
+    yaku [fillcolor="#1168BD", width=5, label=<<b>YakuControl + YakuTrace</b><br/><font point-size="11">[Sistema de software]</font><br/><font point-size="12">Monitoreo IoT de la calidad del agua, alertas, control de<br/>actuadores y certificado por lote verificable con blockchain.<br/>Incluye la analítica predictiva YakuIA (propuesta *).</font>>];
+  }
+
+  subgraph cluster_terceros {
+    label=<<b>Proveedores de servicios</b><br/><font point-size="12">[Sistemas externos]</font>>; fontsize=16; style="rounded,dashed"; color="#999999"; fontcolor="#555555"; penwidth=2;
+    stripe [fillcolor="#6B6B6B", width=2.8, label=<<b>Stripe</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Pagos y suscripciones.</font>>];
+    fcm    [fillcolor="#6B6B6B", width=2.8, label=<<b>Firebase Cloud Messaging</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Notificaciones push.</font>>];
+    smtp   [fillcolor="#6B6B6B", width=2.8, label=<<b>Servicio de correo</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Correos (SMTP).</font>>];
+    clima  [fillcolor="#6B6B6B", width=2.8, label=<<b>API meteorológica</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Pronóstico climático.</font>>];
+    evm    [fillcolor="#6B6B6B", width=2.8, label=<<b>Red EVM + proveedor RPC</b><br/><font point-size="11">[Sistema externo]</font><br/><font point-size="12">Red blockchain de pruebas.</font>>];
+  }
+
+  {rank=same; admin; pisc; comprador; consumidor;}
+
+  admin -> yaku [label=<Gestiona la granja y emite certificados<br/><font point-size="10">[HTTPS · con cuenta]</font>>];
+  pisc  -> yaku [label=<Monitorea y actúa<br/><font point-size="10">[HTTPS · con cuenta]</font>>];
+  comprador -> yaku [label=<Verifica un lote por QR<br/><font point-size="10">[HTTPS · sin cuenta]</font>>];
+  consumidor -> yaku [label=<Ve el resumen público<br/><font point-size="10">[HTTPS · sin cuenta]</font>>];
+
+  yaku -> stripe [label=<Cobros y webhooks<br/><font point-size="10">[HTTPS]</font>>];
+  yaku -> fcm    [label=<Push<br/><font point-size="10">[HTTPS]</font>>];
+  yaku -> smtp   [label=<Correos<br/><font point-size="10">[SMTP]</font>>];
+  yaku -> clima  [label=<Pronóstico<br/><font point-size="10">[HTTPS]</font>>];
+  yaku -> evm    [label=<Ancla y verifica hashes<br/><font point-size="10">[JSON-RPC]</font>>];
+
+  legend [shape=plain, fillcolor=none, style="", fontcolor="#333333", label=<
+    <table border="0" cellborder="0" cellspacing="6">
+      <tr><td align="left"><b>Leyenda</b></td>
+          <td bgcolor="#08427B" width="22"> </td><td align="left">Usuario interno (con cuenta)</td>
+          <td bgcolor="#7A8B9C" width="22"> </td><td align="left">Usuario externo (sin cuenta, solo lectura)</td>
+          <td bgcolor="#1168BD" width="22"> </td><td align="left">Sistema que desarrolla Verifish</td>
+          <td bgcolor="#6B6B6B" width="22"> </td><td align="left">Sistema externo</td>
+          <td align="left">- - →  quien inicia → de quien depende   ·  * propuesto</td></tr>
+    </table>>];
+  smtp -> legend [style=invis];
+}

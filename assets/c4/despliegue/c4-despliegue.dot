@@ -1,0 +1,88 @@
+// C4 Deployment · Verifish · YakuControl + YakuTrace (producción TB2)
+// Render: dot -Tpng -Gdpi=150 c4-despliegue.dot -o c4-despliegue.png
+digraph deployment {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=26, labelloc=t, labeljust=l, nodesep=0.45, ranksep=0.9, pad=0.4, compound=true, newrank=true,
+         label=<<b>Despliegue (C4 Deployment)</b>  <font point-size="18" color="#555555">Verifish · YakuControl + YakuTrace · entorno de producción</font><br/> >];
+  node  [fontname="Liberation Sans", shape=box, style="rounded,filled", fontcolor=white, penwidth=0, fillcolor="#438DD5", margin="0.22,0.12", width=3.3];
+  edge  [fontname="Liberation Sans", fontsize=12, color="#555555", fontcolor="#333333", style=dashed, arrowsize=0.8];
+
+  subgraph cluster_clientes {
+    label=<<b>Dispositivos de los usuarios</b>>; fontsize=16; style="rounded"; color="#888888"; fontcolor="#333333";
+    subgraph cluster_nav_int { label=<<b>Navegador del administrador</b><br/><font point-size="11">[Chrome, Edge, Firefox]</font>>; fontsize=13; style="rounded,dashed"; color="#08427B"; fontcolor="#08427B";
+      webapp_admin [label=<<b>Web App · panel privado</b><br/><font point-size="11">[Flutter Web]</font><br/><font point-size="10">→ API REST con JWT [JSON/HTTPS]</font>>]; }
+    subgraph cluster_nav_ext { label=<<b>Navegador del verificador externo</b><br/><font point-size="11">[Móvil o PC · sin cuenta]</font>>; fontsize=13; style="rounded,dashed"; color="#7A8B9C"; fontcolor="#555555";
+      webapp_pub [label=<<b>Web App · verificación pública</b><br/><font point-size="11">[Flutter Web]</font><br/><font point-size="10">→ API pública, solo lectura [JSON/HTTPS]</font>>]; }
+    subgraph cluster_tel { label=<<b>Teléfono del piscicultor</b><br/><font point-size="11">[Android]</font>>; fontsize=13; style="rounded,dashed"; color="#08427B"; fontcolor="#08427B";
+      movil [label=<<b>App móvil</b><br/><font point-size="11">[Flutter · Firebase App Distribution]</font><br/><font point-size="10">→ API REST con JWT [JSON/HTTPS]</font>>]; }
+  }
+
+  subgraph cluster_granja {
+    label=<<b>Piscigranja</b><br/><font point-size="11">[Estanques · conectividad intermitente]</font>>; fontsize=16; style="rounded"; color="#888888"; fontcolor="#333333";
+    iot [label=<<b>Dispositivo IoT</b><br/><font point-size="11">[Arduino UNO, C++]</font><br/><font point-size="11">Sensores y actuadores; umbrales locales</font>>];
+  }
+
+  subgraph cluster_cdn {
+    label=<<b>Hosting estático con CDN</b>>; fontsize=16; style="rounded"; color="#888888"; fontcolor="#333333";
+    subgraph cluster_vercel { label=<<b>Vercel</b>>; fontsize=13; style="rounded,dashed"; color="#888888";
+      landing [label=<<b>Landing Page</b><br/><font point-size="11">[HTML5, CSS3, JS]</font>>]; }
+    subgraph cluster_fbh { label=<<b>Firebase Hosting</b>>; fontsize=13; style="rounded,dashed"; color="#888888";
+      webapp_build [label=<<b>Web App (build estático)</b><br/><font point-size="11">[Flutter Web]</font><br/><font point-size="10">Los navegadores cargan la app desde aquí [HTTPS]</font>>]; }
+  }
+
+  subgraph cluster_railway {
+    label=<<b>Railway</b><br/><font point-size="11">[PaaS · contenedores Docker]</font>>; fontsize=16; style="rounded"; color="#888888"; fontcolor="#333333";
+    broker [label=<<b>Broker MQTT</b><br/><font point-size="11">[Eclipse Mosquitto]</font>>];
+    edgeapi [label=<<b>Edge API</b><br/><font point-size="11">[Python, Flask · Dockerfile]</font>>];
+    cola   [label=<<b>Cola de lecturas</b><br/><font point-size="11">[Redis]</font>>];
+  }
+
+  subgraph cluster_azure {
+    label=<<b>Microsoft Azure</b><br/><font point-size="11">[Región Brazil South]</font>>; fontsize=16; style="rounded"; color="#888888"; fontcolor="#333333";
+    subgraph cluster_app { label=<<b>Azure App Service</b><br/><font point-size="11">[Linux · plan B1]</font>>; fontsize=13; style="rounded,dashed"; color="#888888";
+      backend [label=<<b>Backend (monolito modular)</b><br/><font point-size="11">[Java 17, Spring Boot]</font><br/><font point-size="11">6 bounded contexts</font>>]; }
+    subgraph cluster_pg { label=<<b>Azure Database for PostgreSQL</b><br/><font point-size="11">[Servidor flexible B1ms · PostgreSQL 16]</font>>; fontsize=13; style="rounded,dashed"; color="#888888";
+      bd [shape=cylinder, style=filled, label=<<b>Base de datos yaku</b><br/><font point-size="11">[PostgreSQL + TimescaleDB]</font>>]; }
+    subgraph cluster_ia { label=<<b>YakuIA (propuesto *)</b><br/><font point-size="11">[Contenedores y almacenamiento en Azure]</font>>; fontsize=13; style="rounded,dashed"; color="#E8A33D"; fontcolor="#B36B00"; penwidth=2;
+      inferencia [fillcolor="#F3B55B", fontcolor="#1F1F1F", label=<<b>Servicio de inferencia *</b><br/><font point-size="11">[Python]</font>>];
+      entrenamiento [fillcolor="#F3B55B", fontcolor="#1F1F1F", label=<<b>Pipeline de entrenamiento *</b><br/><font point-size="11">[Python · job batch]</font>>];
+      modelos [shape=cylinder, style=filled, fillcolor="#F3B55B", fontcolor="#1F1F1F", label=<<b>Registro de modelos *</b><br/><font point-size="11">[Almacén de objetos]</font>>];
+    }
+  }
+
+  subgraph cluster_evm {
+    label=<<b>Red EVM de pruebas</b><br/><font point-size="11">[p. ej. Polygon Amoy · vía proveedor RPC]</font>>; fontsize=16; style="rounded"; color="#888888"; fontcolor="#333333";
+    contrato [fillcolor="#2E8B57", label=<<b>Smart contract</b><br/><font point-size="11">[Solidity · TraceabilityRegistry]</font>>];
+  }
+
+  saas [fillcolor="#6B6B6B", width=3.6, label=<<b>Servicios de terceros</b><br/><font point-size="11">[Sistemas externos · SaaS]</font><br/><font point-size="12">Stripe · Firebase Cloud Messaging<br/>Servicio de correo (SMTP) · API meteorológica</font>>];
+
+  webapp_admin -> backend;
+  webapp_pub   -> backend;
+  webapp_admin -> webapp_build [color="#999999"];
+  webapp_pub -> webapp_build [color="#999999"];
+  movil -> backend;
+  iot -> broker [label=<Lecturas y órdenes<br/><font point-size="10">[MQTT]</font>>];
+  edgeapi -> broker [label=<Se suscribe<br/><font point-size="10">[MQTT]</font>>];
+  edgeapi -> cola [label=<Encola<br/><font point-size="10">[Redis]</font>>];
+  edgeapi -> backend [label=<Lecturas firmadas (Farm Key)<br/><font point-size="10">[JSON/HTTPS]</font>>];
+  backend -> broker [label=<Órdenes de actuadores<br/><font point-size="10">[MQTT]</font>>];
+  backend -> bd [label=<Lee y escribe<br/><font point-size="10">[JDBC]</font>>];
+  backend -> contrato [label=<Ancla y consulta hashes<br/><font point-size="10">[JSON-RPC]</font>>];
+  backend -> inferencia [color="#E8A33D", label=<Predicciones *<br/><font point-size="10">[JSON/HTTPS]</font>>];
+  inferencia -> modelos [color="#E8A33D", label=<Carga modelo *>];
+  entrenamiento -> modelos [color="#E8A33D", label=<Publica modelos *>];
+  entrenamiento -> bd [color="#E8A33D", label=<Lee histórico *<br/><font point-size="10">[SQL]</font>>];
+  backend -> saas [label=<Pagos, push, correo y clima<br/><font point-size="10">[HTTPS · SMTP]</font>>];
+
+  legend [shape=plain, style="", fontcolor="#333333", label=<
+    <table border="0" cellborder="0" cellspacing="6">
+      <tr><td align="left"><b>Leyenda</b></td>
+          <td align="left">Recuadro gris: nodo de infraestructura</td>
+          <td bgcolor="#438DD5" width="22"> </td><td align="left">Contenedor desplegado</td>
+          <td bgcolor="#F3B55B" width="22"> </td><td align="left">YakuIA, propuesto (*)</td>
+          <td bgcolor="#2E8B57" width="22"> </td><td align="left">Smart contract</td>
+          <td bgcolor="#6B6B6B" width="22"> </td><td align="left">Sistema externo</td></tr>
+    </table>>];
+  modelos -> legend [style=invis];
+  {rank=same; webapp_admin; webapp_pub; movil; iot;}
+}
