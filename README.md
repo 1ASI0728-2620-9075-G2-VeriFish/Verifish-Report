@@ -82,6 +82,8 @@
 | **16.0** | 31/10/2026 | Luciana Choquehuanca, Rúbens Bendezu, Ronald Peralta, Victor Cruz | **TB2 – Ejecución y despliegue:** evidencia de ejecución de los cinco productos (7.2.1.5), documentación OpenAPI/Swagger de los servicios (7.2.1.6) y evidencia de despliegue en Azure, Railway, Firebase y Netlify (7.2.1.7). |
 | **17.0** | 31/10/2026 | Sebastian Escobar, Luciana Choquehuanca | **TB2 – Validación:** diseño y registro de las entrevistas de validación, evaluaciones según heurísticas (7.3) y video About-the-Product (7.4). |
 | **18.0** | 01/11/2026 | S. Escobar, R. Bendezu, L. Choquehuanca, V. Cruz, R. Peralta | **TB2 – Integración:** Collaboration Insights del Sprint, Student Outcome, conclusiones y recomendaciones, video About-The-Team, bibliografía, Anexos B y C, revisión cruzada y verificación de la tabla de contenido. |
+| **19.0** | 02/12/2026 | Ronald Peralta | **TF – Arquitectura:** arquitectura empresarial con la nueva capa de IA (pronóstico preventivo de pH) y diagramas C4 de System Landscape, Contexto, Contenedores y Despliegue regenerados con Graphviz (4.3.1 a 4.3.5). |
+| **20.0** | 03/12/2026 | Ronald Peralta | **TF – Sprint 2:** sección 7.2.2 con el Sprint Planning 2 (historias 14 a 25, 50 story points), el Sprint Backlog 2, la evidencia de desarrollo con los commits y Pull Requests de los repositorios de código, la suite de pruebas, los endpoints nuevos de Traceability, Edge y mantenimiento, y la estructura de las evidencias de ejecución, despliegue y colaboración pendientes de captura. |
 
 <div style="page-break-after: always;"></div>
 
@@ -382,6 +384,15 @@ Para el Sprint 1 el equipo reorganizó el trabajo por producto: cada integrante 
     - [7.2.1.6. Services Documentation Evidence for Sprint Review](#7216-services-documentation-evidence-for-sprint-review)
     - [7.2.1.7. Software Deployment Evidence for Sprint Review](#7217-software-deployment-evidence-for-sprint-review)
     - [7.2.1.8. Team Collaboration Insights during Sprint](#7218-team-collaboration-insights-during-sprint)
+  - [7.2.2. Sprint 2](#722-sprint-2)
+    - [7.2.2.1. Sprint Planning 2](#7221-sprint-planning-2)
+    - [7.2.2.2. Sprint Backlog 2](#7222-sprint-backlog-2)
+    - [7.2.2.3. Development Evidence for Sprint Review](#7223-development-evidence-for-sprint-review)
+    - [7.2.2.4. Testing Suite Evidence for Sprint Review](#7224-testing-suite-evidence-for-sprint-review)
+    - [7.2.2.5. Execution Evidence for Sprint Review](#7225-execution-evidence-for-sprint-review)
+    - [7.2.2.6. Services Documentation Evidence for Sprint Review](#7226-services-documentation-evidence-for-sprint-review)
+    - [7.2.2.7. Software Deployment Evidence for Sprint Review](#7227-software-deployment-evidence-for-sprint-review)
+    - [7.2.2.8. Team Collaboration Insights during Sprint](#7228-team-collaboration-insights-during-sprint)
 - [7.3. Validation Interviews](#73-validation-interviews)
   - [7.3.1. Diseño de Entrevistas](#731-diseño-de-entrevistas)
   - [7.3.2. Registro de Entrevistas](#732-registro-de-entrevistas)
@@ -4108,7 +4119,7 @@ Como complemento a los prototipos de interfaz, se incorpora un recurso audiovisu
 
 # Capítulo VII: Product Implementation, Validation & Deployment
 
-Este capítulo documenta la implementación, las pruebas, el despliegue y la validación de la primera versión de los productos digitales de YakuControl + YakuTrace: la Landing Page, la Web App, la aplicación móvil, el backend (monolito modular) y el Edge API. En esta entrega se cubre el **Sprint 1**, cuyo alcance son las 13 historias de mayor valor del Product Backlog (45 story points): la Landing Page, la autenticación, el registro de estanques, la ingesta firmada de telemetría desde el Edge, la lectura de sensores, las alertas con notificación push y la activación remota del aireador. El Sprint 1 parte de una versión inicial de los productos (publicada en septiembre de 2026 como primer commit de cada repositorio) y la lleva a una primera versión desplegada, completando lo que faltaba: la firma de lecturas, el aislamiento por granja, el cálculo del ICA, las pruebas BDD, la sección YakuTrace y el formulario de ventas de la Landing Page. La implementación de YakuTrace (lotes, certificados, anclaje en blockchain y verificación) y la integración de pagos quedan para el Sprint 2.
+Este capítulo documenta la implementación, las pruebas, el despliegue y la validación de la primera versión de los productos digitales de YakuControl + YakuTrace: la Landing Page, la Web App, la aplicación móvil, el backend (monolito modular) y el Edge API. En esta entrega se cubre el **Sprint 1**, cuyo alcance son las 13 historias de mayor valor del Product Backlog (45 story points): la Landing Page, la autenticación, el registro de estanques, la ingesta firmada de telemetría desde el Edge, la lectura de sensores, las alertas con notificación push y la activación remota del aireador. El Sprint 1 parte de una versión inicial de los productos (publicada en septiembre de 2026 como primer commit de cada repositorio) y la lleva a una primera versión desplegada, completando lo que faltaba: la firma de lecturas, el aislamiento por granja, el cálculo del ICA, las pruebas BDD, la sección YakuTrace y el formulario de ventas de la Landing Page. El proyecto se desarrolla en **dos Sprints**. El Sprint 2, incluido en la entrega final, implementa YakuTrace (lotes, cosecha, certificado con QR, anclaje de su huella en Polygon Amoy y verificación pública) sobre las historias 14 a 25 del Product Backlog (50 story points). Las historias 26 a 36 quedan como backlog pendiente para versiones posteriores del producto.
 
 ## 7.1. Software Configuration Management
 
@@ -4192,7 +4203,7 @@ El despliegue sigue lo definido en el diagrama de la sección 4.3.5. Cada produc
 
 ## 7.2. Solution Implementation
 
-Esta sección registra el avance de la implementación por Sprint, en términos de producto y de trabajo colaborativo. En esta entrega se documenta el Sprint 1; el Sprint 2 se incorporará en la entrega final.
+Esta sección registra el avance de la implementación por Sprint, en términos de producto y de trabajo colaborativo. En la entrega TB2 se documentó el Sprint 1 y en la entrega final se incorpora el Sprint 2.
 
 ### 7.2.1. Sprint 1
 
@@ -4923,6 +4934,277 @@ La implementación se organizó por producto: cada integrante trabajó en su pro
 
 *Contributors del repositorio Verifish-Edge durante el Sprint 1.*
 
+### 7.2.2. Sprint 2
+
+#### 7.2.2.1. Sprint Planning 2
+
+El Sprint Planning 2 definió el alcance de YakuTrace, el diferenciador del producto. Se tomaron las historias de las posiciones 14 a 25 del Product Backlog (sección 3.4), que cubren el ciclo completo del lote: registro, cierre de los resúmenes de calidad, cosecha, emisión del certificado con QR, anclaje de su huella en blockchain y verificación pública por parte del comprador. El pago de la suscripción y la activación del complemento TRACE se incluyeron porque preceden a la emisión del certificado.
+
+| **Sprint #** | Sprint 2 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| Date | 2026-11-03 |
+| Time | 09:00 PM |
+| Location | Reunión virtual del equipo |
+| Prepared By | Peralta Chipa, Ronald Joel |
+| Attendees (to planning meeting) | Escobar Palomino, Sebastian Matias / Bendezu Navarro, Rúbens Fitzgerald / Choquehuanca Nuñez, Luciana Carolina / Cruz Ibarra, Victor Andres / Peralta Chipa, Ronald Joel |
+| Sprint 1 Review Summary | Se entregaron las 13 historias del Sprint 1 (45 story points) con los cinco productos desplegados: Landing Page en Vercel, Web App en Firebase Hosting, backend y base de datos en Azure, Edge API en Railway y app móvil en Firebase App Distribution. El flujo de monitoreo quedó recorrible de extremo a extremo: lectura firmada en el Edge, validación en el backend, alerta push y activación del aireador. Quedaron en revisión las vistas web de estanques (T10) y la actualización de la Landing (T30), y en proceso los steps BDD de seguridad (T26). |
+| Sprint 1 Retrospective Summary | Dividir el trabajo por producto permitió avanzar en paralelo, pero obligó a acordar desde el inicio el contrato entre productos (formato de la lectura firmada, API y token de mensajería). Parte de la integración del Sprint 1 se concentró en los últimos días, por lo que para el Sprint 2 se acordó integrar a `develop` mediante Pull Request al cerrar cada funcionalidad y no al final. También se acordó documentar en el informe las decisiones que cambian el diseño (como Flutter Web en lugar de Angular). |
+| **Sprint Goal & User Stories** | |
+| Sprint 2 Goal | Implementar YakuTrace: que el administrador registre un lote y su cosecha, emita un certificado con QR cuya huella quede anclada en la red de prueba Polygon Amoy, y que el comprador de supermercado verifique el lote sin iniciar sesión. Métrica de cumplimiento: las 12 historias seleccionadas (50 story points) en estado *Done*, con el flujo lote → cosecha → certificado → verificación ejecutado sobre el backend desplegado. |
+| Sprint 2 Velocity | 50 story points |
+| Sum of Story Points | 50 |
+
+| # Orden | User Story Id | Título | Story Points |
+| :--- | :--- | :--- | :--- |
+| 14 | US20 | Registro de lote | 3 |
+| 15 | TS08 | Cierre de resúmenes de calidad | 5 |
+| 16 | US22 | Resumen de calidad del agua del lote | 5 |
+| 17 | US23 | Registro de cosecha | 3 |
+| 18 | US14 | Pago de suscripción | 5 |
+| 19 | US19 | Activación del complemento TRACE | 3 |
+| 20 | US24 | Emisión de certificado con QR | 8 |
+| 21 | TS05 | Anclaje de hash en el smart contract | 5 |
+| 22 | TS07 | Cola de anclajes con reintentos | 3 |
+| 23 | US26 | Verificación de un lote por QR | 5 |
+| 24 | TS06 | API pública de verificación | 3 |
+| 25 | US27 | Prueba del registro en blockchain | 2 |
+
+Durante el Sprint se trabajó además en funciones que no estaban en el alcance planificado: umbrales editables por granja (relacionado con US13, posición 26), restricción de los operarios a sus estanques asignados (relacionado con US10), registro de mantenimiento de los estanques, contrato Edge ↔ Backend v1 con cola de comandos, y pronóstico preventivo de pH con regresión lineal en el Edge. Estas funciones se registran en el Sprint Backlog como trabajo adicional.
+
+#### 7.2.2.2. Sprint Backlog 2
+
+El objetivo del Sprint 2 es implementar YakuTrace sobre la base de monitoreo del Sprint 1. Las historias se descompusieron en work-items, cada uno asociado al Pull Request que lo integra en `develop`.
+
+**Tablero del Sprint en Trello:** https://trello.com/invite/b/6ac7ef560e7a24aba89be174/ATTI780f9093bca7b5df991145c8fafa33f7BE95751C/verifish-sprint-1
+
+| Sprint # | Sprint 2 | | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **User Story** | | **Work-Item / Task** | | | | | |
+| **Id** | **Title** | **Id** | **Title** | **Description** | **Estimation (Hours)** | **Assigned To** | **Status (To-do / In-Process / To-Review / Done)** |
+| US20 | Registro de lote | T01 | Agregado `Batch` y endpoint de lotes | `POST /api/v1/batches` y consulta de lotes; un estanque solo puede tener un lote activo (Backend PR #10). | 4 | Cruz, Victor | Done |
+|  |  | T02 | Vista web de lotes | Registro y listado de lotes en la Web App (Fronted PR #8). | 3 | Cruz, Victor | Done |
+| TS08 | Cierre de resúmenes de calidad | T03 | Agregados históricos programados | `TelemetryAggregationScheduler` genera los agregados por período a partir de las lecturas (Backend PR #4). | 5 | Cruz, Victor | Done |
+| US22 | Resumen de calidad del agua del lote | T04 | Resumen del ciclo del lote | `WaterQualityReader` calcula promedio, máximo, mínimo, muestras y cobertura de datos de cada sensor durante el ciclo del lote (Backend PR #10). | 4 | Cruz, Victor | In-Process |
+|  |  | T05 | Vista del resumen por día, semana y mes | Mostrar al administrador el resumen del lote por período. | 4 | Choquehuanca, Luciana | To-do |
+| US23 | Registro de cosecha | T06 | Registro de la cosecha | `POST /api/v1/batches/{batchId}/harvest` con biomasa, mortalidad acumulada y temperatura (Backend PR #10, Fronted PR #8). | 3 | Cruz, Victor | Done |
+| US14 | Pago de suscripción | T07 | Protección del pago y del webhook | Verificación del dueño en las suscripciones y secreto opcional del webhook de Stripe (Backend PR #11). | 3 | Cruz, Victor | Done |
+|  |  | T08 | Flujo de pago desde la Web App | Checkout de Stripe iniciado desde la Web App y verificado con claves de prueba. | 4 | Peralta, Ronald | To-do |
+| US19 | Activación del complemento TRACE | T09 | Validar el complemento al emitir | Rechazar la emisión del certificado si la granja no tiene activo el complemento TRACE. | 2 | Peralta, Ronald | To-do |
+| US24 | Emisión de certificado con QR | T10 | Certificado con huella SHA-256 | `POST /api/v1/batches/{batchId}/certificate`: contenido serializado en forma canónica, huella SHA-256, código público y control de cobertura mínima (Backend PR #10). | 8 | Cruz, Victor | Done |
+|  |  | T11 | Certificado con QR en la Web App | Vista del certificado con su código QR (Fronted PR #8). | 4 | Cruz, Victor | Done |
+| TS05 | Anclaje de hash en el smart contract | T12 | Contrato `TraceabilityRegistry` | Contrato en Solidity 0.8.24 con `anchor`, `isAnchored` y `anchoredAtOf`, y pruebas en blockchain local (Backend PR #10). | 6 | Cruz, Victor | Done |
+|  |  | T13 | Gateway Web3j hacia Polygon Amoy | `Web3jAnchorGateway` firma y envía la huella al contrato; se activa con `TRACE_BLOCKCHAIN_ENABLED` (Backend PR #10). | 6 | Cruz, Victor | Done |
+| TS07 | Cola de anclajes con reintentos | T14 | Worker de anclaje | `AnchorScheduler` procesa los anclajes pendientes con número máximo de intentos y `POST /api/v1/certificates/{id}/anchor/retry` (Backend PR #10). | 5 | Cruz, Victor | Done |
+| US26 | Verificación de un lote por QR | T15 | Página pública de verificación | Página de la Web App que abre el QR sin iniciar sesión (Fronted PR #8). | 4 | Cruz, Victor | Done |
+| TS06 | API pública de verificación | T16 | Endpoint público | `GET /api/v1/public/verify/{publicCode}` recalcula la huella y consulta la blockchain (Backend PR #10). | 3 | Cruz, Victor | Done |
+| US27 | Prueba del registro en blockchain | T17 | Estado y enlace de la prueba | Estados `VERIFIED`, `PENDING_ANCHOR`, `ALTERED`, `NOT_ON_CHAIN` y `CHAIN_UNAVAILABLE`, con enlace a la transacción en el explorador (Backend PR #10). | 3 | Cruz, Victor | Done |
+| — | Trabajo adicional | T18 | pH en el monitoreo y datos de la alerta | Monitoreo de pH, datos del disparo en la alerta e histórico por filtro de tiempo (Backend PR #4, Fronted PR #3). | 4 | Cruz, Victor | Done |
+|  |  | T19 | Onboarding y seguridad por granja | Renovación de sesión, una granja por cuenta, protección de claves e invitaciones (Backend PR #5, Fronted PR #4). | 5 | Cruz, Victor | Done |
+|  |  | T20 | Contrato Edge ↔ Backend v1 | API firmada del Edge, cola de comandos y recepción de pronósticos (Backend PR #6). | 6 | Cruz, Victor | Done |
+|  |  | T21 | Umbrales por granja y operarios por estanque | Umbrales editables y estado de conexión del Edge; operarios limitados a sus estanques (Backend PR #7, Fronted PR #6). | 5 | Cruz, Victor | Done |
+|  |  | T22 | Mantenimiento de estanques y alerta de pronóstico | Registro de mantenimiento, próxima revisión y aviso único por cada riesgo de pH pronosticado (Backend PR #8 y #9, Fronted PR #7). | 5 | Cruz, Victor | Done |
+|  |  | T23 | Stack Docker y backend simulado del Edge | Dockerfile, `docker compose` y backend simulado con el contrato v1 (Edge PR #8). | 4 | Bendezu, Rúbens | Done |
+|  |  | T24 | Dispositivo virtual con panel web | Simulador de dos dispositivos con escenarios (estable, pico aislado, deriva) (Edge PR #9). | 5 | Bendezu, Rúbens | Done |
+|  |  | T25 | Sincronización v1 y reacción local | Sondeo de configuración y comandos, y reacción local ante umbrales sin conexión (Edge PR #10). | 6 | Bendezu, Rúbens | Done |
+|  |  | T26 | Pronóstico de pH | Regresión lineal (`scikit-learn`) que predice el pH a +1, +3 y +5 min (Edge PR #11). | 6 | Bendezu, Rúbens | Done |
+|  |  | T27 | Correcciones de QA del Edge | Conservar las bombas remotas, confirmar como `FAILED` los comandos desconocidos y calibrar la rampa de pH (Edge PR #12). | 3 | Bendezu, Rúbens | Done |
+|  |  | T28 | App del operario | Configuración Android, navegación, monitoreo, servicios FCM, vistas del operario y pruebas (Fronted PR #9 a #12). | 10 | Escobar, Sebastian | Done |
+|  |  | T29 | Documentación del Sprint 2 en el informe | Sprint Planning 2, Sprint Backlog 2, evidencias de desarrollo, pruebas y servicios, y conclusiones del Sprint en el `README.md` del informe. | 6 | Peralta, Ronald | Done |
+|  |  | T30 | Evidencias de ejecución, pruebas y despliegue | Capturas del flujo de YakuTrace, de las suites de pruebas, de Swagger UI y de los despliegues del Sprint 2. | 5 | Choquehuanca, Luciana | In-Process |
+|  |  | T31 | Actualización de la arquitectura | Arquitectura empresarial con la nueva capa de IA (pronóstico preventivo de pH) y diagramas C4 de System Landscape, Contexto, Contenedores y Despliegue regenerados con Graphviz y alineados con lo implementado en el Sprint 2 (secciones 4.3.1 a 4.3.5). | 6 | Peralta, Ronald | Done |
+| | | | **Total** | | **147** | | |
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+La tabla registra los commits del Sprint 2 en los repositorios de código y en el repositorio del informe. Cada rama `feature/<tema>` se integró en `develop` mediante el Pull Request indicado.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/core-telemetry-alerts` | `f61ebc4` | feat(telemetry): monitor pH and attach trigger data to alerts | PR #4 | 2026-11-27 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/core-telemetry-alerts` | `2da9323` | feat(telemetry): generate historical aggregates | PR #4 | 2026-11-27 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/core-telemetry-alerts` | `419b679` | feat(security): add own farm endpoint and keep notifications private | PR #4 | 2026-11-27 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/core-telemetry-alerts` | `368cea0` | fix(shared): express timestamps in UTC | PR #4 | 2026-11-27 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-onboarding-security` | `badb791` | feat(iam): refresh session and protect user accounts by farm | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-onboarding-security` | `654963c` | fix(equipment): allow one farm per account and protect farm keys and invitations | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-onboarding-security` | `f0890aa` | fix(equipment): assign only operators of the same farm | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-onboarding-security` | `9e44adf` | test(iam): cover onboarding and farm isolation | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-edge-contract` | `cd01dbb` | feat(edge): add signed edge API, command queue and pH forecasts | PR #6 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-edge-contract` | `506c0f0` | fix(telemetry): check device farm on ingest and keep measurement time | PR #6 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-farm-access` | `d50e47e` | feat(security): limit operators to their assigned ponds | PR #7 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-farm-access` | `aabb773` | feat: add per-farm thresholds and edge connection status | PR #7 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-maintenance-alerts` | `3832244` | feat(equipment): record pond maintenance and send lastCareAt to the Edge | PR #8 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-maintenance-alerts` | `989bb59` | feat(notification): warn once about each forecast pH risk | PR #8 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-alert-repeat` | `6b7a1df` | fix(notification): do not repeat the same threshold alert on every reading | PR #9 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-traceability` | `9b0ea57` | feat(traceability): batches, harvest, hashed certificate and public verification | PR #10 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-traceability` | `a421097` | feat(traceability): anchor certificate fingerprints in Polygon Amoy with a retrying worker | PR #10 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-security-closing` | `05f9015` | fix(security): owner checks for device tokens and subscriptions, optional webhook secret | PR #11 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `main` | `ad4b2ad` | Merge pull request #12 from 1ASI0728-2620-9075-G2-VeriFish/develop | Release del Sprint 2 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/core-monitoring-alerts` | `934381d` | fix(farm): load the signed-in user's farm for operators | PR #3 | 2026-11-27 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/core-monitoring-alerts` | `f81fff6` | feat(telemetry): show pH and query history by time filter | PR #3 | 2026-11-27 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/core-monitoring-alerts` | `ad1e882` | fix(alerts): classify alerts by severity and trigger data | PR #3 | 2026-11-27 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/app-onboarding-security` | `5826617` | feat(auth): keep the session after creating a farm | PR #4 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/app-onboarding-security` | `194c293` | fix(ponds): list own farm operators and show assignment errors | PR #4 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/app-onboarding-security` | `11a2ccd` | test(web): cover session refresh and operator list | PR #4 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/app-base` | `92817e3` | feat(mobile): add models and services of the app contract | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/app-base` | `ecfaee2` | feat(l10n): add base texts in two languages and QR dependency | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/app-base` | `8f963b8` | refactor(router): move operator routes to their own file | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/web-edge-thresholds` | `6932cd3` | feat(web): editable farm thresholds and edge connection card | PR #6 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/web-maintenance-forecast` | `3e2e631` | feat(web): show the next pond review and register maintenance | PR #7 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/web-traceability` | `50a45d5` | feat(web): batches, harvest, certificate with QR and public verification page | PR #8 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/mobile-android-setup` | `46b2480` | feat(mobile): configure Android app name, icon, internet permission and release signing | PR #9 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/mobile-monitoring` | `827b2c9` | feat: add operator app navigation, monitoring, and FCM services | PR #10 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/mobile-ai-care` | `2f03040` | feat: add operator module UI pages, localization strings, and tests | PR #11 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/mobile-quality-release` | `eb71a14` | feat: add operator app views, localization strings, and tests | PR #12 | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge | `feature/edge-compose-mock` | `1218802` | feat(edge): add Dockerfile, compose stack and v1 contract mock backend | PR #8 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge | `feature/edge-virtual-device` | `8545777` | feat(edge): add virtual device simulator and web control panel | PR #9 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge | `feature/edge-sync-local-actions` | `f974bff` | feat(edge): add contract v1 sync, config/command polling and local threshold reaction | PR #10 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge | `feature/edge-ph-forecast` | `0b6980d` | feat(edge): add linear regression pH forecasting model and inference | PR #11 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge | `fix/edge-qa-fixes` | `4010459` | fix(edge): preserve remote pumps, ack unknown commands as FAILED and calibrate pH demo ramp | PR #12 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Report | `fix-diagramas-arquitectura` | `d40c8fd` | fix: arq. empresarial se agrega nueva capa AI | Arquitectura empresarial con la capa de IA | 2026-12-01 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Report | `fix-diagramas-arquitectura` | `6467e5a` | fix: Diagramas C4 | Diagramas C4 de landscape, contexto, contenedores y despliegue | 2026-12-02 |
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+En el Sprint 2 la suite del backend creció con pruebas de integración (MockMvc y H2) para la trazabilidad, el anclaje, el contrato con el Edge y la seguridad por granja. Según el Pull Request #10 del backend, la suite completa suma 138 pruebas aprobadas. El contrato `TraceabilityRegistry` tiene sus propias pruebas sobre una blockchain local, sin usar red ni dinero.
+
+| Prueba | Clase / comportamiento probado | Repositorio | Historia relacionada |
+| :--- | :--- | :--- | :--- |
+| `TraceabilityIntegrationTest` | Registro de lote y cosecha, emisión del certificado con huella SHA-256 y verificación pública | Backend | US20, US23, US24, US26, TS06 |
+| `AnchoringIntegrationTest` | Anclaje de la huella, reintentos y estados de la verificación | Backend | TS05, TS07, US27 |
+| `contracts/test/registry.test.js` | `anchor` solo por el dueño, sin huellas duplicadas, y consulta con `isAnchored` | Backend (contrato) | TS05 |
+| `TelemetryAggregationServiceTest`, `MeasurementRollupTest` | Generación de los agregados históricos por período | Backend | TS08 |
+| `EdgeContractIntegrationTest` | API firmada del Edge, cola de comandos y recepción de pronósticos | Backend | Trabajo adicional |
+| `TelemetryIngestAndDeviceIntegrationTest` | El dispositivo debe pertenecer a la granja de la lectura | Backend | TS01, TS04 |
+| `FarmAccessIntegrationTest` | Operarios limitados a sus estanques asignados y umbrales por granja | Backend | TS02, US13 |
+| `OnboardingSecurityIntegrationTest` | Una granja por cuenta y protección de claves e invitaciones | Backend | TS02 |
+| `SecurityClosingIntegrationTest` | Verificación del dueño en tokens de dispositivo y suscripciones | Backend | US14, TS03 |
+| `AlertRepetitionIntegrationTest` | La misma alerta de umbral no se repite en cada lectura | Backend | US07 |
+| `PreventiveMaintenanceIntegrationTest` | Registro de mantenimiento y aviso único por riesgo de pH pronosticado | Backend | Trabajo adicional |
+| `CorsConfigurationIntegrationTest` | Orígenes permitidos leídos de `CORS_ALLOWED_ORIGINS` | Backend | Transversal |
+| `test_ph_forecast.py` | Pronóstico de pH a +1, +3 y +5 min | Edge | Trabajo adicional |
+| `test_edge_sync_and_local_actions.py` | Sincronización v1 y reacción local ante umbrales | Edge | US08 |
+| `test_virtual_device.py`, `test_mock_backend.py` | Dispositivo virtual y backend simulado | Edge | Transversal |
+| `test/web/traceability_test.dart` | Lotes, cosecha, certificado con QR y verificación en la Web App | Fronted | US20, US23, US24, US26 |
+| `test/web/edge_and_thresholds_test.dart`, `test/domain/alerts_and_thresholds_test.dart` | Umbrales editables y estado de conexión del Edge | Fronted | US13 |
+| `test/web/onboarding_test.dart`, `test/web/pond_care_card_test.dart` | Onboarding y tarjeta de mantenimiento del estanque | Fronted | TS02 |
+| `test/operator/*_test.dart` | Rutas, monitoreo, cuidado y calidad de la app del operario | Fronted | US06, US07, US08 |
+
+**Acceptance Tests (BDD).** En este Sprint no se agregaron archivos `.feature` para Traceability: los criterios de aceptación de US20, US23, US24, US26 y US27 se cubren con las pruebas de integración de la tabla anterior. Los archivos `traceability/batch-certificate.feature` y `traceability/public-verification.feature` quedan como mejora para la siguiente versión del producto.
+
+**Evidencia de ejecución.** Resultado de la ejecución de la suite en el backend, en el contrato, en el Edge y en la app:
+
+![Resultado de las pruebas del backend (mvnw test)](./assets/sprint2/tests-backend.png)
+
+![Resultado de las pruebas del contrato TraceabilityRegistry (npm test)](./assets/sprint2/tests-contract.png)
+
+![Resultado de las pruebas del Edge (pytest)](./assets/sprint2/tests-edge.png)
+
+![Resultado de las pruebas de la app (flutter test)](./assets/sprint2/tests-fronted.png)
+
+**Repositorios de pruebas:** https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend (carpetas `src/test` y `contracts/test`), https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge (carpeta `tests`) y https://github.com/1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted (carpeta `test`).
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+Las siguientes capturas muestran la ejecución del flujo de YakuTrace y del trabajo adicional del Sprint, por historia de usuario.
+
+**US20 — Registro de lote.** El administrador registra un lote en un estanque con su fecha de siembra y cantidad inicial.
+
+![Web App: Registro de un lote](./assets/sprint2/exec-web-batch.png)
+
+**US23 — Registro de cosecha.** El administrador registra la cosecha con biomasa, mortalidad acumulada y temperatura del agua.
+
+![Web App: Registro de la cosecha](./assets/sprint2/exec-web-harvest.png)
+
+**US24 — Emisión de certificado con QR.** El certificado del lote cosechado se emite con su código QR y su huella SHA-256.
+
+![Web App: Certificado emitido con código QR](./assets/sprint2/exec-web-certificate.png)
+
+**TS05, TS07 y US27 — Anclaje en blockchain.** La huella del certificado queda registrada en el contrato `TraceabilityRegistry` de Polygon Amoy.
+
+![Polygon Amoy: Transacción del anclaje](./assets/sprint2/exec-amoy-anchor.png)
+
+**US26 y TS06 — Verificación pública.** El comprador abre el QR sin iniciar sesión y obtiene el estado `VERIFIED`.
+
+![Página pública de verificación del lote](./assets/sprint2/exec-public-verify.png)
+
+**US13 — Umbrales por granja.** El administrador edita los umbrales de la granja y consulta el estado de conexión del Edge.
+
+![Web App: Umbrales y conexión del Edge](./assets/sprint2/exec-web-thresholds.png)
+
+**Trabajo adicional — Pronóstico de pH.** El panel del dispositivo virtual simula una deriva de pH y el Edge envía el pronóstico al backend.
+
+![Edge: Panel del dispositivo virtual y pronóstico de pH](./assets/sprint2/exec-edge-forecast.png)
+
+**Trabajo adicional — App del operario.** Monitoreo de los estanques asignados y alertas en la app móvil.
+
+![App móvil: Monitoreo del operario](./assets/sprint2/exec-mobile-operator.png)
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+Los endpoints nuevos del Sprint 2 se documentan en el mismo Swagger UI del backend.
+
+| Endpoint (controlador) | Acción | Verbo | Sintaxis de llamada | Parámetros | Response | Historia |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Batch | Registrar y consultar lotes | POST / GET | `/api/v1/batches`, `/api/v1/batches/{batchId}` | `pondId`, fecha de siembra, cantidad inicial; JWT de administrador | Lote creado o consultado; error si el estanque ya tiene un lote activo | US20 |
+| Batch | Registrar la cosecha | POST | `/api/v1/batches/{batchId}/harvest` | Fecha, biomasa, mortalidad acumulada, temperatura; JWT de administrador | Lote en estado `HARVESTED` | US23 |
+| Batch | Emitir el certificado | POST | `/api/v1/batches/{batchId}/certificate` | `batchId`; JWT de administrador | Certificado con código público y huella SHA-256; error si el lote no está cosechado o ya tiene certificado | US24 |
+| Certificate | Listar certificados y reintentar el anclaje | GET / POST | `/api/v1/certificates`, `/api/v1/certificates/{certificateId}/anchor/retry` | JWT de administrador | Certificados con su estado de anclaje | TS05, TS07 |
+| Public Verification | Verificar un certificado sin sesión | GET | `/api/v1/public/verify/{publicCode}` | `publicCode` | Estado (`VERIFIED`, `PENDING_ANCHOR`, `ALTERED`, `NOT_ON_CHAIN`, `CHAIN_UNAVAILABLE`) y contenido del certificado | US26, TS06, US27 |
+| Edge | Configuración, comandos y pronósticos del Edge | GET / POST | `/api/v1/edge/config`, `/api/v1/edge/commands`, `/api/v1/edge/commands/{commandId}/ack`, `/api/v1/edge/forecasts` | Cabeceras firmadas del Edge | Configuración vigente, comandos pendientes y confirmación | Trabajo adicional |
+| Edge Status | Estado de conexión del Edge | GET | `/api/v1/farms/{farmId}/edge-status` | `farmId`; JWT de administrador | Última conexión del Edge | US13 |
+| Pond Edge Data | Comandos y pronóstico de un estanque | GET | `/api/v1/ponds/{pondId}/commands`, `/api/v1/ponds/{pondId}/forecast` | `pondId`; JWT | Historial de comandos y último pronóstico de pH | Trabajo adicional |
+| Pond Maintenance | Registrar y listar mantenimientos | POST / GET | `/api/v1/ponds/{pondId}/maintenance` | Tipo de mantenimiento; JWT de administrador u operario | Mantenimiento registrado | Trabajo adicional |
+| Payment | Crear la intención de pago y recibir el webhook | POST | `/api/v1/payments/intent`, `/api/v1/subscriptions/{userId}/checkout`, `/api/v1/webhooks/stripe` | Plan; JWT; firma del webhook | Sesión de pago de Stripe; suscripción actualizada | US14 |
+
+*Traceability — Documentación de lotes y certificados.*
+
+![Swagger UI: endpoints de Batch y Certificate](./assets/sprint2/swagger-traceability.png)
+
+*Public Verification — Ejemplo de request y response de la verificación.*
+
+![Swagger UI: verificación pública con respuesta HTTP 200](./assets/sprint2/swagger-public-verify.png)
+
+*Edge y Maintenance — Documentación del contrato Edge ↔ Backend y del mantenimiento.*
+
+![Swagger UI: endpoints de Edge y Maintenance](./assets/sprint2/swagger-edge.png)
+
+**URL de la documentación desplegada:** https://yaku-backend-hjbmb2btfzece4c0.brazilsouth-01.azurewebsites.net/swagger-ui.html
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+El backend se volvió a desplegar en Azure App Service con el workflow de GitHub Actions; las ejecuciones del 30/11 y del 03/12 terminaron con éxito. El anclaje en blockchain requiere publicar el contrato `TraceabilityRegistry` en Polygon Amoy con Remix y MetaMask, y cargar las variables `TRACE_*` solo en el App Service, nunca en el repositorio.
+
+| Paso | Producto | Plataforma | Qué se hizo | Evidencia |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Backend | GitHub Actions / Azure | Despliegue del backend con Traceability | ![Paso 1](./assets/sprint2/deploy-azure-workflow.png) |
+| 2 | Smart contract | Polygon Amoy | Publicación de `TraceabilityRegistry` y dirección del contrato | ![Paso 2](./assets/sprint2/deploy-amoy-contract.png) |
+| 3 | Backend | Azure | Variables `TRACE_*` configuradas (sin mostrar valores secretos) | ![Paso 3](./assets/sprint2/deploy-azure-trace-settings.png) |
+| 4 | Web App | Firebase Hosting | Despliegue con lotes, certificados y página de verificación | ![Paso 4](./assets/sprint2/deploy-firebase-hosting.png) |
+| 5 | Edge API | Railway | Despliegue del contrato v1 y del pronóstico de pH | ![Paso 5](./assets/sprint2/deploy-edge-railway.png) |
+| 6 | App móvil | Firebase App Distribution | Versión de la app del operario | ![Paso 6](./assets/sprint2/deploy-firebase-release.png) |
+
+#### 7.2.2.8. Team Collaboration Insights during Sprint
+
+En el Sprint 2 cada funcionalidad se desarrolló en una rama `feature/<tema>` y se integró en `develop` con un Pull Request: 9 en el backend (PR #3 a #11, con el release a `main` en el PR #12), 10 en el Fronted (PR #3 a #12) y 5 en el Edge (PR #8 a #12). Victor Cruz trabajó en el backend (Traceability, contrato Edge ↔ Backend, seguridad por granja, mantenimiento y alertas) y en la Web App; Rúbens Bendezu en el Edge (stack Docker, dispositivo virtual, sincronización y pronóstico de pH); Sebastian Escobar en la app del operario; Ronald Peralta en la actualización de la arquitectura empresarial (nueva capa de IA) y de los diagramas C4, y en la documentación del Sprint 2 en el informe; y Luciana Choquehuanca en las evidencias de ejecución, pruebas y despliegue.
+
+![Insights Sprint 2 - Backend](./assets/sprint2/insights-backend.png)
+
+*Contributors del repositorio Verifish-Backend durante el Sprint 2.*
+
+![Insights Sprint 2 - Web App y app móvil](./assets/sprint2/insights-fronted.png)
+
+*Contributors del repositorio VeriFish-Fronted durante el Sprint 2.*
+
+![Insights Sprint 2 - Edge API](./assets/sprint2/insights-edge.png)
+
+*Contributors del repositorio Verifish-Edge durante el Sprint 2.*
+
+![Insights Sprint 2 - Informe](./assets/sprint2/insights-report.png)
+
+*Contributors del repositorio del informe durante el Sprint 2.*
+
+
 <div style="page-break-after: always;"></div>
 
 # Conclusiones
@@ -4960,7 +5242,11 @@ En cuanto al trabajo en equipo, dividir el trabajo por producto redujo las depen
 
 Como recomendaciones para el Sprint 2 y la entrega final se sugiere: implementar el contexto de Traceability y el contrato inteligente `TraceabilityRegistry` en la red de prueba; completar la integración de pagos con Stripe; incorporar al backlog los problemas de severidad 3 y 4 de las evaluaciones heurísticas; separar la ingesta del Edge en un tópico por dispositivo; configurar la integración continua para ejecutar las pruebas en cada Pull Request en todos los repositorios; y repetir las entrevistas con más usuarios, en particular con compradores sobre el flujo completo de verificación.
 
-**Roadmap.** Sprint 2: historias 14 a 25 del Product Backlog (50 story points), con YakuTrace como eje. Entrega final: historias 26 a 36 (31 story points) según el avance, y la versión final de los siete capítulos del informe.
+**Roadmap.** El proyecto se cierra con dos Sprints. Sprint 1 (TB2): historias 1 a 13 (45 story points), con el monitoreo como eje. Sprint 2 (entrega final): historias 14 a 25 (50 story points), con YakuTrace como eje. Las historias 26 a 36 (31 story points) no forman parte del alcance del curso y quedan como backlog del producto; algunas se adelantaron de forma parcial en el Sprint 2 (umbrales por granja, relacionado con US13, y operarios limitados a sus estanques, relacionado con US10).
+
+En el Sprint 2 se implementó el contexto de Traceability: el administrador registra un lote y su cosecha, emite un certificado cuyo contenido se resume en una huella SHA-256, y esa huella se ancla en el contrato `TraceabilityRegistry` de la red de prueba Polygon Amoy mediante un worker con reintentos, de modo que una caída de la red no bloquea la emisión. El comprador verifica el lote desde el QR sin iniciar sesión, y el backend recalcula la huella y consulta la blockchain antes de responder. Con ello la propuesta de valor de YakuTrace pasó del diseño a un flujo ejecutable. Del alcance planificado se completaron 9 de las 12 historias (37 de 50 story points): la activación del complemento TRACE (US19) no se implementó, y el resumen del lote por día, semana y mes (US22) y el flujo de pago desde la Web App (US14) quedaron parciales. El Sprint incorporó además trabajo no planificado: el pronóstico preventivo de pH en el Edge, el registro de mantenimiento de los estanques, el contrato Edge ↔ Backend v1 y la app del operario.
+
+Como recomendaciones para la evolución del producto se sugiere completar US19, US22 y US14; registrar en el Product Backlog las funciones agregadas durante el Sprint 2, en especial el pronóstico de pH; añadir escenarios BDD para Traceability; integrar en `main` el trabajo del Sprint 2 de la Web App, la app móvil y el Edge antes de cada despliegue; y validar con compradores reales el flujo completo de verificación por QR.
 
 <div style="page-break-after: always;"></div>
 
