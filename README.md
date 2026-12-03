@@ -854,7 +854,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino |
 | **Distrito** | Cieneguilla, Lima |
 | **Ocupación** | Piscicultor |
-| **Fecha de entrevista** | 14/04/2026  |
 | **Timing** |00:00 - 5:06|
 | **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQD_n1XULMGfT6r-7wQq0cSKAfO03q99yTZ4waqc5zAL-3Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2sdw7s) |
 | **Resumen** | Martín trabaja en una piscigranja familiar en Cieneguilla donde se dedica al cultivo de tilapia. Ha recibido capacitaciones básicas en acuicultura, manejo de tilapia y control de agua por parte del Ministerio de la Producción. Su jornada comienza a las 6 am revisando los estanques, limpiando bordes, controlando el nivel del agua y verificando el funcionamiento general de los sistemas. Los parámetros que monitorea con mayor frecuencia son el pH y la temperatura; el oxígeno solo lo mide cuando detecta algo fuera de lo normal, como peces que dejan de comer o suben a la superficie. Registra los datos en un cuaderno o en su celular. Ante situaciones críticas como turbidez o cambios en el nivel del agua, restringe la alimentación y regula el flujo de agua. Señala que el costo de los equipos es un factor limitante importante a considerar. Le gustaría contar con una solución que le brinde información sobre el estado del agua, alertas claras ante anomalías y el ciclo de alimentación de los peces. Su principal criterio para adoptar una herramienta es que sea simple y fácil de usar. |
@@ -868,7 +867,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino |
 | **Distrito** | Cascas, La Libertad |
 | **Ocupación** | Piscicultor |
-| **Fecha de entrevista** | 14/04/2026 |
 | **Timing** | 05:07 - 11:16 |
 | **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQD_n1XULMGfT6r-7wQq0cSKAfO03q99yTZ4waqc5zAL-3Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2sdw7s) |
 | **Resumen** | Gabriel aprendió el oficio de forma empírica trabajando en campo. Su rutina diaria incluye revisar los estanques, alimentar los peces, verificar el flujo de agua y realizar limpieza y sedimentación, que considera fundamental. Monitorea principalmente temperatura y en ocasiones oxígeno; no siempre mide pH por falta de equipo. Registra datos en un cuaderno o en Excel. Ha tenido situaciones críticas cuando baja el oxígeno, detectándolo porque los peces suben a la superficie. Menciona el nivel de estrés de las truchas como indicador importante. Considera que una herramienta con alertas le permitiría reaccionar antes y evitar pérdidas. Prioriza que sea simple y fácil de usar, y le gustaría ver datos del agua en tiempo real desde su celular. |
@@ -882,7 +880,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino |
 | **Distrito** | Cascas, La Libertad |
 | **Ocupación** | Piscicultor |
-| **Fecha de entrevista** | 14/04/2026 |
 | **Timing** | 11:17 - 14:16 |
 | **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQD_n1XULMGfT6r-7wQq0cSKAfO03q99yTZ4waqc5zAL-3Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2sdw7s) |
 | **Resumen** | Marcelo aprendió el oficio ayudando a su hermano Gabriel, sin capacitación formal. Sus tareas diarias incluyen alimentación, limpieza de estanques y revisión de peces enfermos o muertos. Monitorea principalmente temperatura y solo revisa otros parámetros cuando hay problemas. No registra datos de forma sistemática, a veces solo lo tiene en mente o lo comenta con su hermano. Ha tenido problemas cuando el agua se ensucia o cambia el clima, causando estrés y mortalidad en los peces. No utiliza ninguna aplicación digital, solo el celular para llamadas. Considera que una herramienta con alertas les avisaría antes de que ocurra algo grave. Prioriza que sea rápida y no complicada, y le gustaría ver alertas, estado de estanques y recomendaciones desde su celular. |
@@ -900,7 +897,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino |
 | **Distrito** | Huaraz, Ancash |
 | **Ocupación** | Administrador de piscigranja |
-| **Fecha de entrevista** | 12/04/2026 |
 | **Timing** | 14:17 - 25:40 |
 | **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQD_n1XULMGfT6r-7wQq0cSKAfO03q99yTZ4waqc5zAL-3Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2sdw7s) |
 | **Resumen** | Rafael administra una piscigranja donde produce truchas y paiches para venta directa a mercados, sin procesar ni filetear el producto. Actualmente recibe información del estado de sus estanques a través de reportes físicos entregados por sus trabajadores de campo, con uso mínimo de WhatsApp. Los factores más importantes para su gestión son el volumen y la calidad del agua, especialmente la turbidez y densidad, ya que de estos depende directamente la rentabilidad del negocio. Ha sufrido pérdidas significativas por el Fenómeno del Niño debido a sequías que redujeron el caudal de agua y afectaron la calidad de sus cultivos. Certifica que sus especies estén bien alimentadas, libres de enfermedades y que no representen riesgo para la salud del consumidor. Considera que un software ideal sería aquel que le permita predecir la disponibilidad de agua a futuro, detectar contaminación con químicos y enviarle alertas automáticas. Priorizaría contratar la solución según su costo y el tamaño de su producción, y en una primera instancia le bastaría con monitorear el volumen del agua en tiempo real. |
@@ -914,7 +910,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino |
 | **Distrito** | Concepción, Junín |
 | **Ocupación** | Administrador de piscigranja |
-| **Fecha de entrevista** | 12/04/2026 |
 | **Timing** | 25:41 - 34:38 |
 | **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQD_n1XULMGfT6r-7wQq0cSKAfO03q99yTZ4waqc5zAL-3Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2sdw7s) |
 | **Resumen** | Bruno administra una piscigranja de truchas en Huancayo, cerca de Concepción, Junín. Revisa los parámetros diariamente a las 6 o 7 de la noche en su computadora, recibiendo información a través de fotos de cuadernos o audios de WhatsApp enviados por su personal de campo, lo que genera problemas porque a veces la letra no se entiende. Los indicadores más importantes para él son el nivel de oxígeno y la temperatura. Tuvo una pérdida de aproximadamente 20,000 soles cuando al mediodía, mientras el personal almorzaba, la temperatura subió drásticamente y encontraron peces flotando. Usa Excel y WhatsApp como únicas herramientas. Considera que el costo es el principal factor para adoptar una solución y que esta debe ser fácil de aprender y usar. |
@@ -928,7 +923,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino |
 | **Distrito** | Pampas, Huancavelica |
 | **Ocupación** | Administrador de piscigranja |
-| **Fecha de entrevista** | 21/04/2026 |
 | **Timing** | 34:39 - 40:03 |
 | **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQD_n1XULMGfT6r-7wQq0cSKAfO03q99yTZ4waqc5zAL-3Y?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=2sdw7s) |
 | **Resumen** | Harvey administra una piscigranja en la comunidad campesina de Mantacra, Pampas, Huancavelica. La gestión es empírica y reactiva: la información llega de forma semanal o cuando ocurre mortandad. Los indicadores más importantes para él son la oxigenación, densidad y temperatura del agua. Tiene problemas en invierno con parasitosis y turbidez por lodo proveniente del riachuelo. El personal de campo solo informa cuando la mortandad ya ocurrió. Prefiere el celular como dispositivo principal ya que a veces no cuentan ni con laptop. Está dispuesto a invertir lo necesario en una solución tecnológica si esta le facilita la producción, reduce la mortandad y mejora su rentabilidad. |
@@ -948,7 +942,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino|
 | **Distrito** |  San Luis , Lima|
 | **Ocupación / rol** | Responsable de compras de productos frescos |
-| **Fecha de entrevista** | 02/10/2026  |
 | **Timing** | 0:00 - 06:27 |
 | **Video** |[Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQA9ROmstnujQofrMar1TZocAX19lCGhUhsjlgEwvVBcYUk?e=WaITrO&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | **Resumen** | Sebastián coordina la compra de productos frescos para aproximadamente dos tiendas mediante un centro de distribución en Lima. Selecciona proveedores según calidad, precio, capacidad de abastecimiento y cumplimiento de requisitos sanitarios. Verifica los lotes con documentos de transporte, facturas y registros del proveedor, pero no siempre accede a información sobre la crianza. Ante problemas de temperatura o deterioro, revisa fotografías, registros de recepción e inspecciones para determinar rechazos o reposiciones. Utiliza computadora, celular, correo, WhatsApp y sistemas internos. Considera que el QR facilitaría verificar el origen, atender auditorías e investigar reclamos. Prioriza el acceso sin registro y expresa preocupación por datos incorrectos, costos elevados y falta de integración. El certificado podría convertirse en requisito, complementando los controles sanitarios y de calidad. |
@@ -961,7 +954,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino|
 | **Distrito** | San Juan de Lurigancho, Lima|
 | **Ocupación / rol** | Encargado de compras de productos frescos|
-| **Fecha de entrevista** | 02/10/2026 |
 | **Timing** | 0:00 - 04:52|
 | **Video** |[Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQDtTgNb-r-1QZjs2OEqc9SPATKkPZODEdnLvSA395U4NQU?e=G90GQP&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | **Resumen** |Fabrisio coordina las compras de pescados y mariscos para aproximadamente tres tiendas en Lima. Evalúa calidad, precio, puntualidad y documentación comercial y sanitaria. Actualmente verifica la procedencia mediante documentos del proveedor, sin acceso directo a registros del agua durante la crianza. Ha rechazado productos por calidad insuficiente, utilizando fotografías y temperaturas de recepción para gestionar devoluciones o reposiciones. Trabaja con laptop, correo, Excel, sistema interno y WhatsApp. Considera útil un QR que muestre proveedor, origen, lote, fechas, condiciones del agua y alertas registradas. Valora consultar sin crear una cuenta y conocer quién ingresó los datos y si hubo correcciones. Preferiría proveedores con mejor información, pero comprobaría la utilidad del certificado antes de exigirlo. |
@@ -975,7 +967,6 @@ A continuación se presenta el registro de las entrevistas realizadas a represen
 | **Sexo** | Masculino|
 | **Distrito** | Santa Anita, Lima |
 | **Ocupación / rol** | Encargado de compras de productos frescos de un supermercado |
-| **Fecha de entrevista** | 03/10/2026  |
 | **Timing** | 0:00 - 05:40 |
 | **Video** |[Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQB5NNx403qhSp-_2GQdWJE0AVMY1mmazHAd5L4UclUo17o?e=J76x5g&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | **Resumen** | José se encarga de comprar productos frescos para una tienda de supermercado en Lima. Evalúa precios, calidad, puntualidad y documentación comercial y sanitaria. Verifica el origen de las truchas mediante documentos y consultas al proveedor, sin disponer de información detallada sobre las condiciones de crianza. Ante problemas de frescura, utiliza fotografías y registros del lote para coordinar devoluciones o reemplazos. Trabaja con computadora, celular, sistema interno, correo, WhatsApp y Excel. Considera útil consultar mediante QR la piscigranja, el lote, la fecha de cosecha y las condiciones del agua. Valora el acceso sin cuenta, la rapidez y conocer quién registró o modificó los datos. Preferiría proveedores con información confiable, aunque evaluaría la utilidad del certificado antes de exigirlo. |
@@ -5343,6 +5334,232 @@ En el Sprint 2 cada funcionalidad se desarrolló en una rama `feature/<tema>` y 
 
 
 <div style="page-break-after: always;"></div>
+
+## 7.3. Validation Interviews
+### 7.3.1. Diseño de Entrevistas
+
+Las entrevistas de validación se estructuraron en función del rol del participante, abarcando tareas generales, usabilidad, rendimiento y una retrospectiva sobre la aplicación web o móvil.
+
+**Segmento 1: Piscicultores**
+
+- ¿Al ver la aplicación por primera vez, entendió para qué sirve sin que nadie se lo explique?
+- ¿Le resultó fácil moverse entre las pantallas?
+- ¿Pudo encontrar rápidamente los datos del agua que necesitaba revisar?
+- ¿Los iconos y botones le parecieron claros y fáciles de interpretar?
+- En su trabajo diario, ¿con qué frecuencia tiene que revisar manualmente el estado del agua?
+- ¿Considera que las alertas del sistema le ayudarían a reaccionar más rápido ante un problema?
+- ¿Qué parámetro del agua le preocupa más en su trabajo: temperatura, pH o turbidez?
+- ¿Hay alguna función que no entendió o que no le parece útil para su labor en campo?
+- ¿Usaría este sistema en su trabajo diario?
+- ¿Cree que este sistema le facilitaría detectar problemas antes de perder peces?
+- ¿Qué fue lo que más le gustó?
+- ¿Qué cambiaría o mejoraría?
+
+**Segmento 2: Administradores de piscigranja**
+
+- ¿Comprendió fácilmente el propósito del sistema al navegar por la plataforma web?
+- ¿Le resultó intuitivo encontrar los reportes e información histórica?
+- ¿Considera que el diseño de la plataforma es consistente y profesional?
+- ¿La información presentada en los dashboards es suficientemente clara para tomar decisiones?
+- Actualmente, ¿cómo realiza el seguimiento del estado de sus estanques y el desempeño de su equipo?
+- ¿Considera que los reportes generados por el sistema le darían información útil para tomar decisiones operativas?
+- ¿Qué tipo de reporte le sería más valioso: histórico de parámetros, registro de alertas o comparativa entre estanques?
+- ¿Existe alguna sección o funcionalidad que considere innecesaria para su rol?
+- ¿Implementaría esta solución en su piscigranja?
+- ¿Recomendaría este sistema a otros administradores del sector?
+- ¿Qué fue lo que más le gustó de la plataforma?
+- ¿Qué aspectos mejoraría desde el punto de vista de la gestión?
+
+**Segmento 3: Compradores de supermercado**
+
+- ¿Al escanear el código QR y abrir la página de verificación por primera vez, entendió de inmediato para qué sirve sin que nadie se lo explique?
+- ¿Le resultó sencillo acceder y revisar la información desde su celular sin necesidad de crear una cuenta ni instalar una aplicación?
+- ¿Pudo identificar rápidamente el estado del certificado (Verificado, No válido, Revocado o En proceso) y el origen del lote?
+- ¿Los iconos, colores y etiquetas del resumen de calidad del agua y del historial del lote le parecieron claros y fáciles de interpretar?
+- Actualmente, ¿cómo verifica la procedencia y las condiciones de crianza de los lotes de trucha durante la recepción, un reclamo o una auditoría?
+- ¿Considera que el certificado con código QR y el enlace a la prueba de registro le brindan suficiente confianza de que los datos del lote no fueron alterados?
+- ¿Qué información del certificado le resulta más valiosa para su gestión: los datos de procedencia y fechas, el resumen de calidad del agua o la línea de tiempo de hitos?
+- ¿Hay algún término, dato o sección en la página de verificación que le haya resultado confuso o innecesario para su rol?
+- ¿Utilizaría esta herramienta en sus procesos de recepción de lotes, atención de reclamos o auditorías de trazabilidad?
+- ¿Preferiría o recomendaría trabajar con proveedores de trucha que entreguen sus lotes con este certificado verificable?
+- ¿Qué fue lo que más le gustó de la experiencia de verificación en YakuTrace?
+- ¿Qué cambiaría o mejoraría para que la verificación se adapte mejor a sus procesos de compra y control de calidad?
+
+### 7.3.2. Registro de Entrevistas
+
+**Segmento Piscicultores:**
+
+**Entrevistado 1**
+
+| Atributo | Detalle |
+|---|---|
+| **Nombre** | Martín Salcedo |
+| **Edad** | 27 |
+| **Sexo** | Masculino |
+| **Distrito** | Huaura y Cieneguilla, Lima |
+| **Ocupación** | Piscicultor |
+| **Timing** | 00:00 - 09:54 |
+| **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQCARekpobeaTpuHwHqYuAtsAW9K3NtzznpYv17sDwuNduU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=rFfB0b) |
+| **Resumen** | Martín trabaja en una piscigranja en Huaura y tuvo una impresión muy positiva de la aplicación móvil en general. No identificó funcionalidades que deban eliminarse ni cambios estructurales necesarios. Su única observación fue que el tamaño de las letras podría ser mayor, aunque reconoció que podría deberse a la configuración de su propio dispositivo. Tuvo una duda puntual respecto al registro: no tenía claro quién le proporcionaría el código de acceso para crear su cuenta, lo cual se le aclaró durante la entrevista. Lo que más destacó fue la visibilidad de las alertas, ya que considera clave poder verlas de forma inmediata para reaccionar a tiempo ante cualquier problema en el agua. |
+
+**Segmento Administradores de Piscigranja:**
+
+**Entrevistado 1**
+
+| Atributo | Detalle |
+|---|---|
+| **Nombre** | Grecia Almonte |
+| **Edad** | 28 |
+| **Sexo** | Femenino |
+| **Distrito** | Huancayo (reside en Lima) |
+| **Ocupación** | Administradora de piscigranja |
+| **Timing** | 09:54 — 23:35 |
+| **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQCARekpobeaTpuHwHqYuAtsAW9K3NtzznpYv17sDwuNduU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=rFfB0b) |
+| **Resumen** | Grecia se encarga de la organización de su equipo, el bienestar de los peces, el abastecimiento y los chequeos generales de la granja. Comprendió el propósito del sistema con facilidad y destacó el diseño consistente de la plataforma, donde cada sección está claramente ubicada. El Dashboard le pareció efectivo por mostrar de forma visible el total de estanques, alertas activas y no leídas. Valoró el historial de información por estanque como bien estructurado. Considera que los reportes generados le permiten tener la información clara para tomar decisiones y mejorar a futuro; el reporte que le resulta más valioso es el historial de alertas, ya que le permite evaluar la eficacia de su equipo para reducir incidencias. Los parámetros que más le preocupan son el pH, por ser clave para el hábitat de sus especies, y la temperatura, ya que cualquier variación debería generar una alerta inmediata. No identificó ninguna sección innecesaria. Implementaría la solución porque le ayudaría a mantener un estándar activo de revisión. La recomendaría a otros administradores que no son constantes en sus chequeos. Lo que más le gustó fue la conexión entre sedes y la gestión integral desde estanques hasta equipos. Como mejora sugirió una mejor estructuración de algunas alertas por estanque. |
+
+**Entrevistado 2**
+
+| Atributo | Detalle |
+|---|---|
+| **Nombre** | Juan José Balcázar Salcedo |
+| **Edad** | 30 |
+| **Sexo** | Masculino |
+| **Distrito** | Cascas, La Libertad |
+| **Ocupación** | Administrador de piscigranja |
+| **Timing** | 23:36 — 35:41 |
+| **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQCARekpobeaTpuHwHqYuAtsAW9K3NtzznpYv17sDwuNduU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=rFfB0b) |
+| **Resumen** | Juan José administra una piscigranja familiar ubicada en Cascas, La Libertad. Sus impresiones sobre la solución fueron muy similares a las del primer entrevistado: valoró el diseño consistente, el Dashboard claro y la utilidad de los reportes para la toma de decisiones. Durante la entrevista surgieron dos dudas relevantes: primero, si la aplicación era la misma para piscicultores y administradores, a lo que se le explicó que no, cada segmento tiene su propia interfaz; segundo, cómo se obtenían los datos de los sensores, explicándole que una vez instalado el sistema físico en los estanques, los datos se capturan y transmiten automáticamente a la plataforma. Ambas aclaraciones le parecieron satisfactorias. Consideró que este tipo de soluciones IoT aplicadas a la piscicultura son importantes, necesarias y con gran potencial de crecimiento en el sector. |
+
+**Entrevistado 3**
+
+| Atributo | Detalle |
+|---|---|
+| **Nombre** | Jean Fabio Noriega Collado |
+| **Edad** | 27 |
+| **Sexo** | Masculino |
+| **Distrito** | Jauja, Junin |
+| **Ocupación** | Administrador de piscigranja |
+| **Timing** | 35:42 — 44:12 |
+| **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQCARekpobeaTpuHwHqYuAtsAW9K3NtzznpYv17sDwuNduU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=rFfB0b) |
+| **Resumen** |En esta entrevista de validación, la administradora de una piscigranja evalúa positivamente la plataforma de monitoreo en tiempo real Yacu Control, destacando su carácter innovador, diseño intuitivo y capacidad para automatizar el control de estanques (como truchas y tilapias) frente a los métodos tradicionales basados en mediciones manuales y registros en Excel. La entrevistada resalta el historial de parámetros como el reporte más valioso para la gestión diaria y valora la optimización de la supervisión del personal de campo mediante tokens de acceso. Finalmente, aunque considera la solución altamente almacenable e implementable para reducir costos de supervisión, sugiere como mejoras incluir nuevos parámetros de medición (como el estado de las bombas y aditivos del agua) y la integración de variables sobre las condiciones climáticas de la granja. |
+
+**Segmento Compradores de Supermercado:**
+
+**Entrevistado 1**
+
+| Atributo | Detalle |
+|---|---|
+| **Nombre** |Rafael Alexander Vargas  |
+| **Edad** | 25 |
+| **Sexo** | Masculino |
+| **Distrito** | San Luis |
+| **Ocupación** | Comprador / Intermediario de productos frescos |
+| **Timing** | 00:00 - 09:38 |
+| **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQDkf-recV3UQaynoyaTBBb4AcnFe2g3An8ijAvDrCQ9WiU?e=mQD7fN&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Resumen** | Rafael probó la verificación por código QR desde su celular y comprendió de inmediato el propósito de la página. Destacó la claridad visual del estado del certificado y los datos de la piscigranja, así como la ventaja de acceder sin crear cuenta ni instalar una aplicación durante la recepción de mercadería. Aunque el apartado de la huella digital le pareció algo técnico, valoró la seguridad que ofrece frente a los documentos tradicionales (guías, facturas y certificados sanitarios) y la facilidad para interpretar el resumen de calidad del agua. Indicó que en la recepción diaria prioriza la procedencia, el lote y la fecha de cosecha, mientras que para auditorías o reclamos le resulta más útil el resumen de calidad y la línea de tiempo. Confirmó que usaría la herramienta por su rapidez y simplicidad, y sugirió agregar un botón para descargar el certificado en PDF o compartirlo por correo y WhatsApp. |
+
+### 7.3.3. Evaluaciones según heurísticas
+
+Esta sección contiene el proceso de evaluación de las sesiones de validación basado en heurísticas, considerando heurísticas de **Usabilidad**, **Arquitectura de Información** e **Inclusive Design** de la experiencia propuesta en **YakuControl + YakuTrace** (Landing Page, Web App, App Móvil y Página Pública de Verificación).
+
+#### UX Heuristics & Principles Evaluation
+
+| Campo | Detalle |
+| :--- | :--- |
+| **CARRERA** | Ingeniería de Software |
+| **CURSO** | Arquitecturas de Software Emergentes (1ASI0728) |
+| **SECCIÓN** | NRC 9075 |
+| **PROFESOR** | Wilder Aurelio Vega Calero |
+| **AUDITOR** | Verifish |
+| **CLIENTE(S)** | Martín Salcedo, Grecia Almonte, Juan José Balcázar Salcedo, Jean Fabio Noriega Collado, Rafael Alexander Vargas |
+| **SITE / APP A EVALUAR** | YakuControl + YakuTrace (Landing Page, Web App, App Móvil y Verificación Pública QR) |
+
+---
+
+#### TAREAS A EVALUAR
+
+El alcance de esta evaluación incluye la revisión de la usabilidad, arquitectura de información y diseño inclusivo de las siguientes tareas:
+
+- Navegación inicial y comprensión de la propuesta de valor en el Landing Page.
+- Registro e inicio de sesión del piscicultor en la aplicación móvil (con código de granja).
+- Consulta en tiempo real de parámetros del agua (temperatura, pH y turbidez) y revisión de alertas en la aplicación móvil.
+- Supervisión del Dashboard administrativo, consulta de estanques, equipos e historial de alertas en la Web App.
+- Escaneo de código QR y consulta sin cuenta del certificado de trazabilidad en la página pública de YakuTrace.
+- Interpretación del estado del certificado, resumen de calidad del agua, historial del lote y prueba de registro en blockchain.
+
+**No están incluidas en esta versión de la evaluación las siguientes tareas:**
+
+- Monitoreo de aditivos del agua y pronóstico meteorológico integrado.
+- Emisión masiva de certificados para múltiples lotes en simultáneo.
+- Integración directa con sistemas ERP internos de cadenas de supermercados.
+- Gestión de múltiples sedes bajo una misma cuenta corporativa.
+
+---
+
+#### ESCALA DE SEVERIDAD
+
+Los errores encontrados durante las sesiones de validación se puntúan tomando en cuenta la siguiente escala de severidad:
+
+| Nivel | Descripción |
+| :--- | :--- |
+| **1** | **Problema superficial:** puede ser fácilmente superado por el usuario o ocurre con muy poca frecuencia. No necesita ser arreglado a menos que exista disponibilidad de tiempo. |
+| **2** | **Problema menor:** puede ocurrir un poco más frecuentemente o es un poco más difícil de superar. Se le debería asignar una prioridad baja resolverlo de cara al siguiente release. |
+| **3** | **Problema mayor:** ocurre frecuentemente o los usuarios no son capaces de resolverlos. Es importante que sean corregidos y se les debe asignar una prioridad alta. |
+| **4** | **Problema muy grave:** un error de gran impacto que impide al usuario continuar con el uso de la herramienta. Es imperativo que sea corregido antes del lanzamiento. |
+
+---
+
+#### TABLA RESUMEN
+
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
+| :--- | :--- | :---: | :--- |
+| 1 | El tamaño de fuente en tarjetas y etiquetas secundarias de la app móvil resulta pequeño para lectura rápida en campo. | 2 | Inclusive Design: Proporciona experiencias comparables |
+| 2 | En la Web App, las alertas se muestran en una lista general sin agrupación clara por estanque, dificultando el seguimiento cuando hay múltiples incidencias. | 3 | Information Architecture: Is it findable? |
+| 3 | En el Landing Page y primer acceso no queda claro de inmediato la diferencia entre la app móvil (piscicultor) y la Web App (administrador), ni cómo se vinculan los sensores físicos. | 2 | Information Architecture: Is it clear? |
+| 4 | En la página pública de verificación (YakuTrace), la sección de la huella digital (hash y prueba en blockchain) usa terminología técnica poco familiar para compradores de supermercado. | 2 | Usability: Relación entre el sistema y el mundo real |
+| 5 | La página pública de verificación no incluye un botón directo para descargar el certificado en PDF o compartirlo por correo/WhatsApp durante auditorías o reclamos. | 3 | Usability: Flexibilidad y eficiencia de uso |
+
+---
+
+#### DESCRIPCIÓN DE PROBLEMAS
+
+##### PROBLEMA #1: Tamaño de fuente reducido en la aplicación móvil.
+
+- **Severidad:** 2
+- **Heurística violada:** Inclusive Design - Proporciona experiencias comparables
+- **Problema:** El piscicultor señaló que las letras en las tarjetas de lectura y etiquetas secundarias se perciben pequeñas. En un entorno rural al aire libre (luz solar directa y uso rápido en campo), una tipografía pequeña dificulta la lectura y afecta a usuarios con presbicia o baja visión.
+- **Recomendación:** Incrementar el tamaño mínimo del texto de cuerpo y etiquetas de parámetros a `16px` y respetar el escalado dinámico de fuente configurado en el sistema operativo del usuario (`MediaQuery.textScalerOf`).
+
+
+##### PROBLEMA #2: Alertas sin agrupación clara por estanque en la Web App.
+
+- **Severidad:** 3
+- **Heurística violada:** Information Architecture - Is it findable?
+- **Problema:** En la vista de notificaciones del administrador, las alertas se listan de forma cronológica plana. Cuando la piscigranja opera con varios estanques simultáneamente, al administrador le cuesta identificar rápidamente qué estanque concentra más incidencias o evaluar el historial de un estanque específico.
+- **Recomendación:** Incorporar un filtro rápido y una opción de vista agrupada por estanque, mostrando el contador de alertas activas junto al nombre de cada estanque.
+
+
+##### PROBLEMA #3: Falta de claridad inicial sobre los roles (Web vs. Móvil) y la conexión con sensores.
+
+- **Severidad:** 2
+- **Heurística violada:** Information Architecture - Is it clear?
+- **Problema:** Durante la validación con administradores, surgió la duda de si el piscicultor y el administrador utilizaban la misma aplicación y cómo llegaban las mediciones desde el agua hacia la plataforma. La arquitectura de información inicial no diferenciaba visualmente ambos productos ni resumía el flujo físico del sensor.
+- **Recomendación:** Incorporar en el Landing Page un diagrama visual de 3 pasos (*Sensor en estanque → Alerta en App Móvil → Control en Web App*) y etiquetas explícitas diferenciando el acceso de *Administrador (Web)* y *Operario (Móvil)*.
+
+##### PROBLEMA #4: Terminología técnica en la prueba de registro de YakuTrace.
+
+- **Severidad:** 2
+- **Heurística violada:** Usabilidad - Relación entre el sistema y el mundo real
+- **Problema:** Al consultar la verificación pública por QR, el comprador de supermercado comprendió el estado general y el resumen del agua, pero encontró demasiado técnico el bloque de la huella digital (*hash* y referencia en blockchain), lo que reduce la claridad del valor que aporta esa verificación.
+- **Recomendación:** Mantener visible un resumen en lenguaje natural (*"Registro protegido: los datos no han sido modificados desde su emisión"*) y colocar los detalles técnicos (hash SHA-256 y enlace a la transacción) dentro de un acordeón desplegable *"Ver detalles técnicos de verificación"*.
+
+##### PROBLEMA #5: Ausencia de opción para descargar o compartir el certificado verificado.
+
+- **Severidad:** 3
+- **Heurística violada:** Usabilidad - Flexibilidad y eficiencia de uso
+- **Problema:** En los procesos de recepción de mercadería, reclamos y auditorías, los compradores necesitan adjuntar evidencia formal por correo electrónico o WhatsApp. Actualmente la página pública de YakuTrace solo permite visualizar el certificado en pantalla, obligando al usuario a tomar capturas manuales.
+- **Recomendación:** Agregar una barra de acciones en la parte superior e inferior de la página de verificación con los botones **"Descargar PDF"** y **"Compartir enlace"**.
+
 
 # Conclusiones
 
