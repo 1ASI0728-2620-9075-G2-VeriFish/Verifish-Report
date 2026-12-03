@@ -6,7 +6,15 @@ deploy-firebase-hosting.png
 deploy-firebase-release.png
 exec-amoy-anchor.png
 exec-edge-forecast.png
-exec-mobile-operator.png
+exec-mobile-alerts.jpeg
+exec-mobile-equipment.jpeg
+exec-mobile-history.jpeg
+exec-mobile-home.jpeg
+exec-mobile-login.jpeg
+exec-mobile-maintenance.jpeg
+exec-mobile-pond-detail.jpeg
+exec-mobile-profile.jpeg
+exec-mobile-register.jpeg
 exec-public-verify.png
 exec-web-batch.png
 exec-web-certificate.png

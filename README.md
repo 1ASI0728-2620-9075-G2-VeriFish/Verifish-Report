@@ -5136,9 +5136,43 @@ Las siguientes capturas muestran la ejecución del flujo de YakuTrace y del trab
 
 ![Edge: Panel del dispositivo virtual y pronóstico de pH](./assets/sprint2/exec-edge-forecast.png)
 
-**Trabajo adicional — App del operario.** Monitoreo de los estanques asignados y alertas en la app móvil.
+**Trabajo adicional — App del operario (T28).** Las siguientes capturas recorren la app móvil del operario en el orden en que la usa en campo, desde el acceso hasta su perfil.
 
-![App móvil: Monitoreo del operario](./assets/sprint2/exec-mobile-operator.png)
+**US05 y TS02 — Inicio de sesión del operario.** El operario entra con su usuario y contraseña bajo el rol *Operador (App Móvil)*.
+
+![App móvil: Inicio de sesión del operario](./assets/sprint2/exec-mobile-login.jpeg)
+
+**US05 y T19 — Registro con token de granja.** El operario crea su cuenta con el rol asignado y el token que le entrega el administrador, de modo que queda vinculado a una sola granja.
+
+![App móvil: Registro con token de granja](./assets/sprint2/exec-mobile-register.jpeg)
+
+**US06 y US10 — Estanques asignados.** La pantalla de inicio muestra solo los estanques asignados al operario, con pH, temperatura, turbidez e ICA, y marca en rojo los valores fuera de rango.
+
+![App móvil: Estanques asignados al operario](./assets/sprint2/exec-mobile-home.jpeg)
+
+**US06 y US13 — Detalle del estanque.** Cada sensor muestra su última lectura, el rango permitido según los umbrales de la granja y su estado (*Alerta* o *Estable*).
+
+![App móvil: Detalle del estanque con lecturas y rangos](./assets/sprint2/exec-mobile-pond-detail.jpeg)
+
+**T22 — Mantenimiento y equipos del estanque.** Desde el detalle el operario registra un mantenimiento (por ejemplo, un cambio de agua) y consulta los sensores y actuadores vinculados al estanque.
+
+![App móvil: Historial de mantenimientos y equipos del estanque](./assets/sprint2/exec-mobile-maintenance.jpeg)
+
+**T18 — Historial de lecturas por período.** El historial filtra las lecturas por hoy, 7 días, 15 días o un rango personalizado, y dibuja los límites mínimo y máximo de cada parámetro.
+
+![App móvil: Historial de lecturas con filtro de tiempo](./assets/sprint2/exec-mobile-history.jpeg)
+
+**US07, TS03 y T22 — Alertas y aviso preventivo de pH.** La bandeja separa la alerta crítica por límite superado del aviso preventivo que genera el pronóstico de pH del Edge, y ambas llevan al estanque afectado.
+
+![App móvil: Alerta crítica y aviso preventivo de pH](./assets/sprint2/exec-mobile-alerts.jpeg)
+
+**US08 y T20 — Envío de órdenes a los actuadores.** El operario envía órdenes a las bombas del estanque y revisa el estado de las órdenes recientes en la cola de comandos del Edge.
+
+![App móvil: Actuadores y órdenes recientes](./assets/sprint2/exec-mobile-equipment.jpeg)
+
+**T28 — Perfil del operario.** El perfil muestra el rol, el correo, las alertas recibidas y las opciones para cambiar la contraseña y cerrar sesión.
+
+![App móvil: Perfil del operario](./assets/sprint2/exec-mobile-profile.jpeg)
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review
 
