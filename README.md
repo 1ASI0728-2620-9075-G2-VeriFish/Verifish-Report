@@ -55,7 +55,7 @@
 
 <div style="text-align: center;">
     <h4 style="text-align: center;"><b>Período 202620</b></h4>
-    <p>Noviembre de 2026</p>
+    <p>Diciembre de 2026</p>
 </div>
 
 <div style="page-break-after: always;"></div>
@@ -84,6 +84,7 @@
 | **18.0** | 01/11/2026 | S. Escobar, R. Bendezu, L. Choquehuanca, V. Cruz, R. Peralta | **TB2 – Integración:** Collaboration Insights del Sprint, Student Outcome, conclusiones y recomendaciones, video About-The-Team, bibliografía, Anexos B y C, revisión cruzada y verificación de la tabla de contenido. |
 | **19.0** | 02/12/2026 | Ronald Peralta | **TF – Arquitectura:** arquitectura empresarial con la nueva capa de IA (pronóstico preventivo de pH) y diagramas C4 de System Landscape, Contexto, Contenedores y Despliegue regenerados con Graphviz (4.3.1 a 4.3.5). |
 | **20.0** | 03/12/2026 | Ronald Peralta | **TF – Sprint 2:** sección 7.2.2 con el Sprint Planning 2 (historias 14 a 25, 50 story points), el Sprint Backlog 2, la evidencia de desarrollo con los commits y Pull Requests de los repositorios de código, la suite de pruebas, los endpoints nuevos de Traceability, Edge y mantenimiento, y la estructura de las evidencias de ejecución, despliegue y colaboración pendientes de captura. |
+| **21.0** | 03/12/2026 | Sebastian Escobar | **About the product** : Agrego el video de about the product y tambien lo implemento dentro del landing page|
 
 <div style="page-break-after: always;"></div>
 
@@ -226,7 +227,51 @@ Para el Sprint 1 el equipo reorganizó el trabajo por producto: cada integrante 
 *Network graph: ramas `feature/tb2-evidence-<integrante>` integradas en `develop`.*
 
 </div>
+<div style="page-break-after: always;"></div>
 
+## TF1
+
+**Tareas**
+
+Iniciando actividades el **03/11/2026**, el equipo distribuyó las responsabilidades de la entrega final (Sprint 2) de la siguiente manera:
+
+| Integrantes | Tarea asignada |
+| :--- | :--- |
+| Escobar Palomino, Sebastian Matias | - App móvil del operario (Flutter): configuración Android, navegación, monitoreo, servicios FCM, vistas de mantenimiento, alertas preventivas, localización y pruebas (Fronted PR #9 a #12) <br> - Informe: redacción de Validation Interviews (diseño, registro y evaluaciones según heurísticas) y sección Video About-the-Product |
+| Bendezu Navarro, Rúbens Fitzgerald | - Edge API: stack Docker Compose, backend simulado, dispositivo virtual con panel web, sincronización v1, reacción local ante umbrales, modelo de IA (regresión lineal) para pronóstico de pH a +1/+3/+5 min y correcciones QA (Edge PR #8 a #12) <br> - Informe: documentación del Edge, dispositivo virtual y métricas del modelo de pH |
+| Choquehuanca Nuñez, Luciana Carolina | - Informe: reescritura del propósito del diseño arquitectónico (4.1.1) con los tres segmentos objetivo y propuesta de automatización de escalamiento de alertas con n8n <br> - Evidencias del Sprint 2: recopilación de capturas de ejecución, suites de pruebas, Swagger UI y despliegues |
+| Cruz Ibarra, Victor Andres | - Backend: módulo Traceability (lotes, cosecha, certificado con hash SHA-256, smart contract `TraceabilityRegistry`, anclaje en Polygon Amoy con worker y verificación pública), contrato Edge–Backend v1, seguridad por granja, mantenimiento y alertas (Backend PR #4 a #12) <br> - Web App: vistas de lotes, cosecha, certificado con QR, verificación pública, umbrales editables y mantenimiento (Fronted PR #3 a #8) <br> - Informe: documentación de contratos técnicos, smart contract, pruebas e integración final |
+| Peralta Chipa, Ronald Joel | - Arquitectura: actualización de la Arquitectura Empresarial con la nueva capa de IA y regeneración de los diagramas C4 (System Landscape, Contexto, Contenedores y Despliegue) en las secciones 4.3.1 a 4.3.5 <br> - Informe: redacción del Sprint 2 (7.2.2: Sprint Planning 2, Sprint Backlog 2, evidencias de desarrollo, pruebas, servicios y conclusiones), actualización del Registro de Versiones (v19.0 y v20.0) y Collaboration Insights |
+
+**Cómo se trabajó**
+
+Para el Sprint 2 y la entrega final, el equipo mantuvo la organización por frentes en paralelo y el flujo **GitFlow** en todos los repositorios (`Verifish-Backend`, `VeriFish-Fronted`, `Verifish-Edge` y `Verifish-Report`). Cada funcionalidad y actualización documental se desarrolló en una rama independiente (`feature/<tema>` o `fix/<tema>`) creada desde `develop`, utilizando **Conventional Commits** e integrándose mediante **Pull Requests** revisados antes de consolidar la versión entregable en `main`. Para evitar bloqueos entre frentes, se definieron primero los contratos de comunicación entre el Edge, el backend y las aplicaciones cliente, lo que permitió avanzar en paralelo con YakuTrace, la app del operario y la capa Edge con IA, integrando finalmente todas las evidencias en el informe. Las capturas de Insights de los repositorios de código se presentan en la sección 7.2.2.8.
+
+**GitHub Collaboration Insights**
+
+<div style="text-align: center; margin-top: 1rem; margin-bottom: 1rem;">
+
+![Insights TF1 - Contributors](https://i.imgur.com/LhnQUbJ.png)
+
+*Contributors: aportes de cada integrante al repositorio del informe durante TF1.*
+
+</div>
+
+<div style="text-align: center; margin-top: 1rem; margin-bottom: 1rem;">
+
+![Insights TF1 - Commits](https://i.imgur.com/NUfTpHb.png)
+
+*Commits: frecuencia de commits del repositorio del informe durante TF1.*
+
+</div>
+
+<div style="text-align: center; margin-top: 1rem; margin-bottom: 1rem;">
+
+![Insights TF1 - Network Graph](https://i.imgur.com/DhWcsXl.png)
+
+*Network graph: ramas integradas en `develop` y `main` para la entrega final.*
+
+</div>
 <div style="page-break-after: always;"></div>
 
 
@@ -5608,7 +5653,6 @@ A lo largo del recorrido se demuestran las funcionalidades principales implement
 
 ## Conclusiones y recomendaciones
 
-
 Se presenta Verifish y su solución YakuControl, una propuesta orientada al monitoreo inteligente de piscigranjas mediante IoT y servicios en la nube. Se aborda la problemática de la supervisión manual de la calidad del agua, los riesgos asociados a una detección tardía y la necesidad de contar con información en tiempo real. También se definen la propuesta de valor, el modelo SaaS, las hipótesis de Lean UX y los principales usuarios: piscicultores y administradores de piscigranjas.
 
 Además, se profundiza en las necesidades, comportamientos y dificultades de los usuarios mediante entrevistas y técnicas de análisis. También se estudian competidores y estrategias de diferenciación para YakuControl. Los hallazgos muestran la importancia de disponer de alertas automáticas, monitoreo en tiempo real, acceso desde dispositivos móviles y una interfaz sencilla. Esta información permite representar mejor a los usuarios, sus actividades y los principales procesos relacionados con la solución.
@@ -5645,6 +5689,37 @@ En el Sprint 2 se implementó el contexto de Traceability: el administrador regi
 
 Como recomendaciones para la evolución del producto se sugiere completar US19, US22 y US14; registrar en el Product Backlog las funciones agregadas durante el Sprint 2, en especial el pronóstico de pH; añadir escenarios BDD para Traceability; integrar en `main` el trabajo del Sprint 2 de la Web App, la app móvil y el Edge antes de cada despliegue; y validar con compradores reales el flujo completo de verificación por QR.
 
+## Video About-The-Team
+
+El video *About-The-Team* resume el proceso de trabajo colaborativo realizado por el equipo **Verifish** a lo largo del ciclo de desarrollo de **YakuControl + YakuTrace**. Mediante los testimonios ante cámara de cada integrante, se detallan las actividades ejecutadas en el diseño, la implementación, las pruebas y el despliegue de la solución, así como el logro del **ABET - EAC - Student Outcome 3**, las competencias técnicas y profesionales consolidadas, las dificultades superadas y las oportunidades de mejora identificadas por el equipo.
+
+### Pauta de secuencias de contenido
+
+| Sección | Contenido | Timing de inicio (`hh:mm:ss`) |
+| :--- | :--- | :---: |
+| **1. Testimonio — Choquehuanca Nuñez, Luciana Carolina** | Incorporación de la propuesta de automatización con n8n en la arquitectura de Verifish y ejecución de pruebas en el frontend. Destaca el cumplimiento de los KPIs y el apoyo mutuo del equipo; como mejora personal plantea involucrarse en la implementación completa del backend en futuros proyectos. | `00:00:00` |
+| **2. Testimonio — Bendezu Navarro, Rúbens Fitzgerald** | Redacción del perfil de negocio, análisis competitivo, Ubiquitous Language, Impact Mapping, Context Mapping y Payment Context; liderazgo del diseño UX/UI (guía de estilos, arquitectura de información, wireframes y 23 wireflows con YakuTrace); despliegue de la Landing Page en Vercel y Web App en Firebase Hosting; y desarrollo de la capa Edge con Docker Compose, dispositivo virtual, sincronización firmada HMAC, reacción local ante umbrales y modelo de IA (regresión lineal) para pronóstico de pH a +1, +3 y +5 min. Resalta el logro del ABET SO3 al adaptar su comunicación a distintas audiencias y propone como mejora automatizar pruebas y despliegues con CI/CD en cada Pull Request y validar antes con datos de campo. | `00:01:15` |
+| **3. Testimonio — Escobar Palomino, Sebastian Matias** | Diseño y análisis de entrevistas y perfiles de usuario, definición de la arquitectura C4 (monolito modular) y diseño táctico de los seis Bounded Contexts. En el backend (Spring Boot), implementación de la validación de firma HMAC para lecturas del Edge, gestión de equipos IoT, suite de pruebas BDD con Cucumber y documentación OpenAPI/Swagger. Destaca el cumplimiento del ABET SO3 (desde especificaciones técnicas para desarrolladores hasta la explicación de la propuesta de valor a piscicultores y compradores) y la consolidación de DDD, arquitecturas escalables, pruebas automatizadas, GitFlow y Conventional Commits. | `00:03:28` |
+| **4. Testimonio — Cruz Ibarra, Victor Andres** | Desempeño como Team Leader (distribución equitativa de tareas y seguimiento de entregas) y desarrollador backend (integración de endpoints con el frontend, pruebas del backend y decisiones de arquitectura junto al equipo y con base en el feedback docente). Destaca el aprendizaje en arquitecturas para software emergente y propone como mejora definir límites y entregables más precisos en cada hito para aumentar la trazabilidad y estabilidad. | `00:04:48` |
+| **5. Testimonio — Peralta Chipa, Ronald Joel** | Desarrollo del planteamiento del problema y segmentación de usuarios, diseño de la arquitectura de aplicación y de la arquitectura empresarial, diseño de la solución IoT, programación de la capa Edge para sensores y actuadores, e integración de evidencias en el informe. Resalta la aplicación de blockchain y n8n, y la comprensión integral de cada capa del ciclo de vida del software; identifica como mejora planificar mejor los tiempos y anticipar las entregas. | `00:07:18` |
+
+### Datos y enlaces del video
+
+| Atributo | Detalle |
+| :--- | :--- |
+| **Nombre de archivo** | `upc-pre-202620-si728-9075-verifish-about-the-team.mp4` |
+| **Duración total** | `00:00:00` - `00:10:06` |
+| **Enlace en Microsoft Stream** | [Ver Video About-The-Team en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQACP5VmV9QDQINY8CftVTwAATiv7yTmnsl4fhhFPFvOKkU?e=ghH3vJ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Enlace en YouTube** | [Ver Video About-The-Team en YouTube](https://youtu.be/eXP7d4GNvUU) |
+| **Incrustado en Landing Page** | [Ver sección en el Landing Page](https://verifish-landing.vercel.app) |
+
+<div style="text-align: center; margin-top: 1rem; margin-bottom: 1rem;">
+
+![Video About-The-Team - Verifish](https://i.imgur.com/oQgXsdV.png)
+
+*Cuadro representativo del Video About-The-Team.*
+
+</div>
 <div style="page-break-after: always;"></div>
 
 # Bibliografía
@@ -5711,6 +5786,7 @@ World Wide Web Consortium (W3C). (2023). *Web Content Accessibility Guidelines (
 World Fishing & Aquaculture. (2021). *Nueva Pescanova e IBM trabajan para rastrear sus productos en IBM Food Trust*. https://www.worldfishing.net/news101/industry-news/1400435.article
 
 <div style="page-break-after: always;"></div>
+
 # Anexos
 
 ## Anexo A. Prototipo IoT
