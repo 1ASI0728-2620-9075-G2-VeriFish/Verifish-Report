@@ -83,8 +83,9 @@
 | **17.0** | 31/10/2026 | Sebastian Escobar, Luciana Choquehuanca | **TB2 – Validación:** diseño y registro de las entrevistas de validación, evaluaciones según heurísticas (7.3) y video About-the-Product (7.4). |
 | **18.0** | 01/11/2026 | S. Escobar, R. Bendezu, L. Choquehuanca, V. Cruz, R. Peralta | **TB2 – Integración:** Collaboration Insights del Sprint, Student Outcome, conclusiones y recomendaciones, video About-The-Team, bibliografía, Anexos B y C, revisión cruzada y verificación de la tabla de contenido. |
 | **19.0** | 02/12/2026 | Ronald Peralta | **TF – Arquitectura:** arquitectura empresarial con la nueva capa de IA (pronóstico preventivo de pH) y diagramas C4 de System Landscape, Contexto, Contenedores y Despliegue regenerados con Graphviz (4.3.1 a 4.3.5). |
-| **20.0** | 03/12/2026 | Ronald Peralta | **TF – Sprint 2:** sección 7.2.2 con el Sprint Planning 2 (historias 14 a 25, 50 story points), el Sprint Backlog 2, la evidencia de desarrollo con los commits y Pull Requests de los repositorios de código, la suite de pruebas, los endpoints nuevos de Traceability, Edge y mantenimiento, y la estructura de las evidencias de ejecución, despliegue y colaboración pendientes de captura. |
+| **20.0** | 02/12/2026 | Ronald Peralta | **TF – Sprint 2:** sección 7.2.2 con el Sprint Planning 2 (historias 14 a 25, 50 story points), el Sprint Backlog 2, la evidencia de desarrollo con los commits y Pull Requests de los repositorios de código, la suite de pruebas, los endpoints nuevos de Traceability, Edge y mantenimiento, y la estructura de las evidencias de ejecución, despliegue y colaboración pendientes de captura. |
 | **21.0** | 03/12/2026 | Sebastian Escobar | **About the product** : Agrego el video de about the product y tambien lo implemento dentro del landing page|
+| **22.0** | 03/12/2026 | S. Escobar, R. Bendezu, L. Choquehuanca, V. Cruz, R. Peralta | **TF1 – Integración final:** actualización de la fecha de carátula, incorporación de TF1 en Project Report Collaboration Insights, adición de la sección Video About-The-Team, tablas de commits de pruebas y documentación, y cierre de evidencias del Sprint 2. |
 
 <div style="page-break-after: always;"></div>
 
@@ -5275,6 +5276,17 @@ En el Sprint 2 la suite del backend creció con pruebas de integración (MockMvc
 
 **Repositorios de pruebas:** https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend (carpetas `src/test` y `contracts/test`), https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge (carpeta `tests`) y https://github.com/1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted (carpeta `test`).
 
+**Commits relacionados con Testing (Sprint 2)**
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-onboarding-security` | `9e44adf` | test(iam): cover onboarding and farm isolation | PR #5 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-traceability` | `9b0ea57` | feat(traceability): batches, harvest, hashed certificate and public verification | Incluye `TraceabilityIntegrationTest` y pruebas del contrato `registry.test.js` (PR #10) | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-traceability` | `a421097` | feat(traceability): anchor certificate fingerprints in Polygon Amoy with a retrying worker | Incluye `AnchoringIntegrationTest` (PR #10) | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/app-onboarding-security` | `11a2ccd` | test(web): cover session refresh and operator list | PR #4 | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/VeriFish-Fronted | `feature/mobile-quality-release` | `eb71a14` | feat: add operator app views, localization strings, and tests | Incluye pruebas de `test/operator/` (PR #12) | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Edge | `feature/edge-ph-forecast` | `0b6980d` | feat(edge): add linear regression pH forecasting model and inference | Incluye `test_ph_forecast.py` (PR #11) | 2026-11-30 |
+
 #### 7.2.2.5. Execution Evidence for Sprint Review
 
 Las siguientes capturas muestran la ejecución del flujo de YakuTrace y del trabajo adicional del Sprint, por historia de usuario.
@@ -5367,6 +5379,14 @@ Los endpoints nuevos del Sprint 2 se documentan en el mismo Swagger UI del backe
 ![Swagger UI: endpoints del Edge](./assets/sprint2/SWAGGER/swagger-edge.png)
 
 **URL de la documentación desplegada:** https://yaku-backend-hjbmb2btfzece4c0.brazilsouth-01.azurewebsites.net/swagger-ui.html
+
+**Repositorio de Web Services:** https://github.com/1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-edge-contract` | `cd01dbb` | feat(edge): add signed edge API, command queue and pH forecasts | Documentación OpenAPI de endpoints del contrato Edge (PR #6) | 2026-11-30 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/backend-traceability` | `9b0ea57` | feat(traceability): batches, harvest, hashed certificate and public verification | Documentación OpenAPI de endpoints de Traceability y verificación pública (PR #10) | 2026-12-03 |
+| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `main` | `ad4b2ad` | Merge pull request #12 from 1ASI0728-2620-9075-G2-VeriFish/develop | Publicación de la documentación OpenAPI del Sprint 2 | 2026-12-03 |
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review
 
@@ -5792,6 +5812,8 @@ World Fishing & Aquaculture. (2021). *Nueva Pescanova e IBM trabajan para rastre
 ## Anexo A. Prototipo IoT
 
 - [Simulación en Wokwi](https://wokwi.com/projects/467186064937826305)
+
+<div style="page-break-after: always;"></div>
 
 ## Anexo B. Videos de Exposiciones
 
