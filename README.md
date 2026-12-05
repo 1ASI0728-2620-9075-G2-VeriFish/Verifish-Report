@@ -4480,7 +4480,6 @@ La tabla registra los commits de la versión inicial y los aportes del Sprint 1.
 | 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/farm-isolation` | `478e1e8` | test(security): add unit and MockMvc integration tests for JWT farmId and farm isolation | — | 2026-10-30 |
 | 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/farm-isolation` | `b75f613` | feat(iam): resolve farmId from owned Farm for ADMIN users during sign-in | — | 2026-10-30 |
 | 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/farm-isolation` | `e977e42` | test(security): add ADMIN owner and OPERATOR farm isolation integration tests | — | 2026-10-30 |
-| 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/farm-isolation` | `e977e42` | test(security): add ADMIN owner and OPERATOR farm isolation integration tests | — | 2026-10-30 |
 | 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `develop` | `5adbd05` | Merge feature/farm-isolation: JWT farmId and farm isolation (T06, T07) | — | 2026-10-30 |
 | 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/hmac-signature` | `f0aa752` | feat: add equipment command services, telemetry controllers, and device integration tests | — | 2026-11-12 |
 | 1ASI0728-2620-9075-G2-VeriFish/Verifish-Backend | `feature/cucumber-bdd` | `840f487` | test(bdd): configure Cucumber runner, Spring context, and step definitions for telemetry, alerts, equipment, and subscriptions | — | 2026-11-12 |
@@ -4890,9 +4889,9 @@ Característica: Gestion de Suscripciones
 
 **Evidencia de ejecución.** Resultado de la ejecución de la suite en el backend, en el Edge y en la app:
 
-![Resultado de las pruebas del backend](/assets/sprint1/tests-backend.jpeg)
+![Resultado de las pruebas del backend](./assets/sprint1/tests-backend.jpeg)
 
-![Resultado de las pruebas BDD (Cucumber)](/assets/sprint1/tests-bdd2.jpeg)
+![Resultado de las pruebas BDD (Cucumber)](./assets/sprint1/tests-bdd2.jpeg)
 
 ![Resultado de las pruebas de la app (flutter test)](./assets/images/sprint1/tests-fronted.png)
 
@@ -5404,7 +5403,7 @@ El backend se volvió a desplegar en Azure App Service con el workflow de GitHub
 
 En el Sprint 2 cada funcionalidad se desarrolló en una rama `feature/<tema>` y se integró en `develop` con un Pull Request: 9 en el backend (PR #3 a #11, con el release a `main` en el PR #12), 10 en el Fronted (PR #3 a #12) y 5 en el Edge (PR #8 a #12). Victor Cruz trabajó en el backend (Traceability, contrato Edge ↔ Backend, seguridad por granja, mantenimiento y alertas) y en la Web App; Rúbens Bendezu en el Edge (stack Docker, dispositivo virtual, sincronización y pronóstico de pH); Sebastian Escobar en la app del operario; Ronald Peralta en la actualización de la arquitectura empresarial (nueva capa de IA) y de los diagramas C4, y en la documentación del Sprint 2 en el informe; y Luciana Choquehuanca en las evidencias de ejecución, pruebas y despliegue.
 
-![Insights - Backend](https://i.imgur.com/mKi1jyy.png)
+![Insights - Backend](https://i.imgur.com/DVawucT.png)
 
 *Contributors del repositorio Verifish-Backend.*
 
@@ -5412,7 +5411,7 @@ En el Sprint 2 cada funcionalidad se desarrolló en una rama `feature/<tema>` y 
 
 *Contributors del repositorio VeriFish-Fronted.*
 
-![Insights - Edge API](https://i.imgur.com/tTtzApn.png)
+![Insights - Edge API](https://i.imgur.com/0heoScU.png)
 
 *Contributors del repositorio Verifish-Edge.*
 
@@ -5525,7 +5524,7 @@ Las entrevistas de validación se estructuraron en función del rol del particip
 | **Ocupación** | Administrador de piscigranja |
 | **Timing** | 35:42 — 44:12 |
 | **Video** | [Ver entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202224135_upc_edu_pe/IQCARekpobeaTpuHwHqYuAtsAW9K3NtzznpYv17sDwuNduU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=rFfB0b) |
-| **Resumen** |En esta entrevista de validación, la administradora de una piscigranja evalúa positivamente la plataforma de monitoreo en tiempo real Yacu Control, destacando su carácter innovador, diseño intuitivo y capacidad para automatizar el control de estanques (como truchas y tilapias) frente a los métodos tradicionales basados en mediciones manuales y registros en Excel. La entrevistada resalta el historial de parámetros como el reporte más valioso para la gestión diaria y valora la optimización de la supervisión del personal de campo mediante tokens de acceso. Finalmente, aunque considera la solución altamente almacenable e implementable para reducir costos de supervisión, sugiere como mejoras incluir nuevos parámetros de medición (como el estado de las bombas y aditivos del agua) y la integración de variables sobre las condiciones climáticas de la granja. |
+| **Resumen** |En esta entrevista de validación, el administrador de una piscigranja evalúa positivamente la plataforma de monitoreo en tiempo real Yacu Control, destacando su carácter innovador, diseño intuitivo y capacidad para automatizar el control de estanques (como truchas y tilapias) frente a los métodos tradicionales basados en mediciones manuales y registros en Excel. La entrevistada resalta el historial de parámetros como el reporte más valioso para la gestión diaria y valora la optimización de la supervisión del personal de campo mediante tokens de acceso. Finalmente, aunque considera la solución altamente almacenable e implementable para reducir costos de supervisión, sugiere como mejoras incluir nuevos parámetros de medición (como el estado de las bombas y aditivos del agua) y la integración de variables sobre las condiciones climáticas de la granja. |
 
 **Segmento Compradores de Supermercado:**
 
@@ -5820,33 +5819,6 @@ World Fishing & Aquaculture. (2021). *Nueva Pescanova e IBM trabajan para rastre
 - [Link de la Exposición de TP1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQCfmbv_fzrnToGVrxLg26ojAbX7Gt2nWWMgIejbg462N8Q?e=b7ouCh&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 - [Link de la Exposición de TB2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQA1URAFBq2BS7f-FRCZfJXWAXGPkmV3Md_piVz74LM4xxU?e=nMnLzp&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7fX0%3D)
 
+- [Link de la Exposición de TF1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202125968_upc_edu_pe/IQCgnUZEHdyvSoBrPnbQEsXfAT82FTDuYINTXESpdpf9SGM?e=uFaONO&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 <div style="page-break-after: always;"></div>
 
-## Anexo C. Mejora continua: autocrítica y cambios respecto de entregas anteriores
-
-Ni TB1 ni TP1 recibieron retroalimentación formal por escrito del docente. Las mejoras provienen de la **autocrítica del equipo**, al contrastar el informe con el enunciado y la rúbrica, y de la incorporación del nuevo segmento de compradores y del módulo YakuTrace.
-
-| # | Observación (autocrítica) | Cambio aplicado | Sección |
-| :--- | :--- | :--- | :--- |
-| 1 | El Student Outcome correspondía a otro curso (ABET 7). | Se reemplazó por el ABET 3 con los criterios del enunciado. | Student Outcome |
-| 2 | Existía una sección de Objetivos SMART que el enunciado no pide. | Se eliminó; los objetivos pasaron al Impact Mapping. | 3.3 |
-| 3 | El Ubiquitous Language estaba en español y mezclaba términos técnicos. | Se reescribió con términos en inglés (español entre paréntesis) y solo del dominio. | 2.4 |
-| 4 | Se usó *User Journey Mapping* y el enunciado pide As-is Scenario Mapping. | Se rehicieron con las filas Phases, Doing, Thinking y Feeling. | 2.3.4 |
-| 5 | Faltaba el To-Be Scenario Mapping. | Se agregó para las tres personas. | 3.1 |
-| 6 | Épicas y User Stories estaban en cuadros separados y los criterios incluían detalles de interfaz. | Cuadro único; criterios en Gherkin, tiempo presente, sin UI y con más escenarios. | 3.2 |
-| 7 | El Product Backlog iniciaba con seguridad y autenticación. | Se reordenó por valor de negocio y se justificó el criterio. | 3.4 |
-| 8 | El Impact Mapping era solo una imagen. | Se agregaron objetivos SMART y la tabla Goal → Actor → Impact → Deliverable → Stories. | 3.3 |
-| 9 | Los constraints no eran Technical Stories y estaban desactualizados (nombre previo, 6 integrantes, Flutter para web). | Se reescribieron como TC01–TC12 y se corrigió la tecnología de la Web App. | 4.1.2.3 |
-| 10 | Drivers, decisiones y refinements no seguían el formato del enunciado. | Se rehicieron con las columnas exigidas, matriz de patrones y tablas de refinement. | 4.1.3 a 4.1.5 |
-| 11 | El Container Diagram hablaba de microservicios, API Gateway y bus de eventos, pero la decisión era un monolito modular. | Se rehicieron todos los diagramas C4 con una arquitectura coherente. | 4.3 |
-| 12 | Inconsistencias en los contextos (conteo de contextos, errores de escritura) y un párrafo duplicado en el Context Mapping. | Se corrigieron. | 4.2.2, 4.2.5 |
-| 13 | La introducción del análisis de entrevistas indicaba dos participantes cuando eran seis. | Se corrigió; con el Segmento 3, el análisis cubre nueve participantes (tres por segmento). | 2.2.3 |
-| 14 | El EventStorming aparecía duplicado en dos capítulos. | Se mantuvo solo en el diseño estratégico. | 4.2.1 |
-| 15 | No se consideraba al comprador del producto. | Se incorporó el Segmento 3 y el módulo YakuTrace con trazabilidad en blockchain. | 1.3, Cap. II a VI |
-| 16 | Los datos de los sensores podían ingresar sin autenticar su origen y blockchain no corrige datos erróneos. | Se agregó la firma de lecturas y la cobertura de datos en los resúmenes. | 4.1.4, 5.2 |
-| 17 | El diseño táctico y la experiencia de usuario no estaban desarrollados en este informe. | Se desarrollaron los Capítulos V y VI con diagramas y principios de Responsive Web Design. | Cap. V y VI |
-| 18 | Los subtítulos de los wireflows decían "User Flow Diagrams", artefacto distinto. | Se renombraron a Wireflow Diagrams; los User Flows se agregan con mock-ups en 6.4.4. | 6.4.2, 6.4.4 |
-| 19 | La app móvil se describía como "nativa para Android" aunque se desarrolla con Flutter. | Se corrigió la descripción. | 6.2.5 |
-| 20 | La carátula no incluía YakuTrace ni mes y año. | Se completó. | Carátula |
-| 21 | La Web App del informe se definió en Angular, pero se implementó con Flutter Web sobre la misma base de código de la app móvil. | Se documenta el cambio como refinamiento de AD-13 y TC05 (sección 7.1.1 y conclusiones). | 7.1.1, Conclusiones |
-| 22 | El informe describía la firma de lecturas, el `farmId` en el JWT y el ICA como implementados, pero el código no los incluía. | Se implementaron en el Sprint 1 y se documentan con pruebas. | 7.2.1 |
